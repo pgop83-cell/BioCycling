@@ -58,4 +58,16 @@ class WebGeometryTest {
         assertTrue(LinkRanker.mentions("Conor WRC Pro 2026", "conor", "wrc pro"))
         assertTrue(!LinkRanker.mentions("Orbea Orca", "conor", "wrc pro"))
     }
+
+    @Test fun `entiende lo que devuelve leer_pagina en un navegador de verdad`() {
+        // Salida copiada de Chromium con una página que pinta la tabla después de cargar.
+        val raw = """{"url":"https://conorbikes.com/wrc","title":"Conor WRC Junior","tables":[[["Talla","XS","S"],["Tubo del sillín","400","430"],["Ángulo de dirección","71°","71,5°"],["Stack","500","520"],["Reach","360 mm","370 mm"],["Altura del ciclista","140-152","152-162"]]],"lines":["Conor WRC Junior","Talla"]}"""
+        val g = WebGeometryReader.read(kotlinx.serialization.json.Json.decodeFromString<PageContent>(raw))!!
+        assertEquals(listOf("XS", "S"), g.sizes.map { it.name })
+        assertEquals(370.0, g.sizes[1].reachMm!!, 0.0)
+        assertEquals(152.0, g.sizes[1].heightMin!!, 0.0)
+        assertEquals(71.5, g.sizes[1].headAngle!!, 0.0)
+        val kid = rider(148.0, 69.0, 12)
+        assertEquals("XS", SizeAdvisor.evaluate(kid, BikeModel("Conor", "WRC", Discipline.ROAD, g.url, true, g.sizes), 2026).single { it.match == SizeMatch.BEST }.size.name)
+    }
 }

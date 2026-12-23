@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -52,6 +53,8 @@ sealed interface LookupState {
     /** La búsqueda automática no dio con la tabla: sigue la persona, y la app lee cada página que abra. */
     data class Manual(val exists: Boolean) : LookupState
     data object Offline : LookupState
+    /** Android cerró el navegador, casi siempre por falta de memoria. */
+    data object Closed : LookupState
 }
 
 /**
@@ -61,6 +64,8 @@ sealed interface LookupState {
 private class LookupBrowser(context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
     private var waiting: CompletableDeferred<Boolean>? = null
+    var gone by mutableStateOf(false)
+        private set
     val finished = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -73,11 +78,18 @@ private class LookupBrowser(context: Context) {
         webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) = r.url.scheme != "https"
             override fun onPageFinished(v: WebView, url: String) { waiting?.complete(true); finished.tryEmit(Unit) }
+            // Sin esto, si Android mata el proceso del navegador se cierra la app entera.
+            override fun onRenderProcessGone(v: WebView, d: RenderProcessGoneDetail): Boolean {
+                gone = true
+                waiting?.complete(false)
+                return true
+            }
             override fun onReceivedError(v: WebView, r: WebResourceRequest, e: android.webkit.WebResourceError) { if (r.isForMainFrame) waiting?.complete(false) }
         }
     }
 
     suspend fun open(url: String): Boolean {
+        if (gone) return false
         val w = CompletableDeferred<Boolean>()
         waiting = w
         view.loadUrl(url)
@@ -88,9 +100,10 @@ private class LookupBrowser(context: Context) {
     }
 
     private suspend fun run(script: String): String? {
+        if (gone) return null
         val out = CompletableDeferred<String?>()
         view.evaluateJavascript(script) { out.complete(it) }
-        val raw = withTimeoutOrNull(5_000) { out.await() }
+        val raw = withTimeoutOrNull(10_000) { out.await() }
         return if (raw == null || raw == "null") null else runCatching { json.decodeFromString<String>(raw) }.getOrNull()
     }
 
@@ -99,7 +112,7 @@ private class LookupBrowser(context: Context) {
     suspend fun page(): PageContent? = run(PAGE)?.let { runCatching { json.decodeFromString<PageContent>(it) }.getOrNull() }
 
     fun close() {
-        view.stopLoading()
+        if (!gone) view.stopLoading()
         view.destroy()
         CookieManager.getInstance().removeAllCookies(null)
     }
@@ -135,7 +148,8 @@ fun WebLookup(brand: String, model: String, onBack: () -> Unit, onFound: (WebGeo
         return null
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(browser.gone) {
+        if (browser.gone) { state = LookupState.Closed; return@LaunchedEffect }
         if (!browser.open(search)) { state = LookupState.Offline; return@LaunchedEffect }
         delay(500)
         val links = LinkRanker.rank(browser.links(), brand, model)
@@ -158,7 +172,7 @@ fun WebLookup(brand: String, model: String, onBack: () -> Unit, onFound: (WebGeo
 
     Column(Modifier.fillMaxSize().background(Ink.paper).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            BackButton({ if (state is LookupState.Manual && browser.view.canGoBack()) browser.view.goBack() else onBack() })
+            BackButton({ if (state is LookupState.Manual && !browser.gone && browser.view.canGoBack()) browser.view.goBack() else onBack() })
             Text("$brand $model", Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         LookupPanel(
@@ -167,7 +181,7 @@ fun WebLookup(brand: String, model: String, onBack: () -> Unit, onFound: (WebGeo
             onAgain = { scope.launch { browser.open(search); state = LookupState.Manual(true) } },
             onBack = onBack,
         )
-        AndroidView({ browser.view }, Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp))
+        if (!browser.gone) AndroidView({ browser.view }, Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp))
     }
 }
 
@@ -194,8 +208,8 @@ fun LookupPanel(state: LookupState, modifier: Modifier = Modifier, onUse: (WebGe
             )
             LinkButton("Volver a escribirla", onClick = onBack)
         }
-        LookupState.Offline -> Panel(modifier, Ink.badSoft) {
-            Text("No hay conexión", style = MaterialTheme.typography.titleMedium)
+        LookupState.Offline, LookupState.Closed -> Panel(modifier, Ink.badSoft) {
+            Text(if (state == LookupState.Offline) "No hay conexión" else "La búsqueda se ha cortado", style = MaterialTheme.typography.titleMedium)
             Text("Vuelve atrás y sigue sin buscarla. Podrás hacerlo otro día desde «Cambiar».", style = MaterialTheme.typography.bodyMedium)
             LinkButton("Volver", onClick = onBack)
         }
