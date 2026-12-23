@@ -1,0 +1,401 @@
+[
+  {"marca": "Berria", "modelo": "Belador Pro", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/63b67706d41d3b001c96cb7d-berria-bikes-belador", "oficial": false, "tallas": [
+    {"talla": "51", "tubo": 445, "stack": 518, "reach": 369, "anguloSillin": 74.9, "anguloDireccion": 70.5},
+    {"talla": "53", "tubo": 475, "stack": 533, "reach": 383, "anguloSillin": 74.6, "anguloDireccion": 71.3},
+    {"talla": "55", "tubo": 500, "stack": 550, "reach": 396, "anguloSillin": 74.3, "anguloDireccion": 72},
+    {"talla": "57", "tubo": 530, "stack": 570, "reach": 406, "anguloSillin": 74, "anguloDireccion": 72.5},
+    {"talla": "59", "tubo": 565, "stack": 590, "reach": 418, "anguloSillin": 73.7, "anguloDireccion": 73}
+  ]},
+  {"marca": "BH", "modelo": "SL1", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/67716751df2206001b83cf8f-bh-sl1", "oficial": false, "tallas": [
+    {"talla": "XS", "tubo": 398, "stack": 517, "reach": 382, "anguloSillin": 74.8, "anguloDireccion": 71.8},
+    {"talla": "S", "tubo": 433, "stack": 523, "reach": 383, "anguloSillin": 72.5, "anguloDireccion": 72},
+    {"talla": "M", "tubo": 463, "stack": 549, "reach": 384, "anguloSillin": 72.5, "anguloDireccion": 73},
+    {"talla": "L", "tubo": 493, "stack": 583, "reach": 386, "anguloSillin": 72.5, "anguloDireccion": 73},
+    {"talla": "XL", "tubo": 504, "stack": 594, "reach": 396, "anguloSillin": 72, "anguloDireccion": 73},
+    {"talla": "XXL", "tubo": 520, "stack": 605, "reach": 403, "anguloSillin": 71.8, "anguloDireccion": 73.2}
+  ]},
+  {"marca": "BH", "modelo": "Expert", "tipo": "MTB", "fuente": "https://bikeinsights.com/bikes/61b1c1c2f0dd350021421866-bh-expert", "oficial": false, "tallas": [
+    {"talla": "XS", "tubo": 350, "stack": 600.6, "reach": 380, "anguloSillin": 74, "anguloDireccion": 68.5},
+    {"talla": "S", "tubo": 400, "stack": 619.2, "reach": 397, "anguloSillin": 73.5, "anguloDireccion": 68.5},
+    {"talla": "M", "tubo": 440, "stack": 619.2, "reach": 423, "anguloSillin": 73.5, "anguloDireccion": 68.5},
+    {"talla": "L", "tubo": 480, "stack": 628, "reach": 435, "anguloSillin": 73.5, "anguloDireccion": 68.5},
+    {"talla": "XL", "tubo": 530, "stack": 647, "reach": 456, "anguloSillin": 73.5, "anguloDireccion": 68.5}
+  ]},
+  {"marca": "BMC", "modelo": "Teammachine SLR", "tipo": "ROAD", "fuente": "https://bmc-switzerland.com/products/teammachine-slr-two-bikes-bmc-26a-000020", "oficial": true, "tallas": [
+    {"talla": "47", "alturaMax": 166, "tubo": 423, "stack": 506, "reach": 367, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 170, "potencia": 90, "manillar": 390},
+    {"talla": "51", "alturaMin": 166, "alturaMax": 174, "tubo": 468, "stack": 530, "reach": 377, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 170, "potencia": 100, "manillar": 390},
+    {"talla": "54", "alturaMin": 172, "alturaMax": 180, "tubo": 504, "stack": 550, "reach": 386, "anguloSillin": 73.5, "anguloDireccion": 72.3, "biela": 172.5, "potencia": 100, "manillar": 390},
+    {"talla": "56", "alturaMin": 178, "alturaMax": 186, "tubo": 524, "stack": 565, "reach": 392, "anguloSillin": 73.5, "anguloDireccion": 72.3, "biela": 172.5, "potencia": 110, "manillar": 410},
+    {"talla": "58", "alturaMin": 184, "alturaMax": 192, "tubo": 545, "stack": 584, "reach": 401, "anguloSillin": 73.5, "anguloDireccion": 72.3, "biela": 175, "potencia": 110, "manillar": 410},
+    {"talla": "61", "alturaMin": 190, "tubo": 574, "stack": 608, "reach": 409, "anguloSillin": 73.5, "anguloDireccion": 72.3, "biela": 175, "potencia": 120, "manillar": 430}
+  ]},
+  {"marca": "BMC", "modelo": "Roadmachine", "tipo": "ROAD", "fuente": "https://us.bmc-switzerland.com/products/roadmachine-one-bikes-bmc-27a-000008", "oficial": true, "tallas": [
+    {"talla": "47", "alturaMax": 160, "tubo": 414, "stack": 525, "reach": 370, "anguloSillin": 74.2, "anguloDireccion": 71.4, "biela": 165, "potencia": 70, "manillar": 390},
+    {"talla": "51", "alturaMin": 158, "alturaMax": 174, "tubo": 461, "stack": 550, "reach": 379, "anguloSillin": 74.2, "anguloDireccion": 71.4, "biela": 170, "potencia": 80, "manillar": 390},
+    {"talla": "54", "alturaMin": 172, "alturaMax": 180, "tubo": 488, "stack": 570, "reach": 383, "anguloSillin": 74.2, "anguloDireccion": 72.2, "biela": 170, "potencia": 90, "manillar": 390},
+    {"talla": "56", "alturaMin": 178, "alturaMax": 186, "tubo": 508, "stack": 595, "reach": 388, "anguloSillin": 74.2, "anguloDireccion": 72.2, "biela": 170, "potencia": 100, "manillar": 410},
+    {"talla": "58", "alturaMin": 184, "alturaMax": 192, "tubo": 529, "stack": 620, "reach": 393, "anguloSillin": 74.2, "anguloDireccion": 72.2, "biela": 172.5, "potencia": 100, "manillar": 410},
+    {"talla": "61", "alturaMin": 190, "tubo": 550, "stack": 645, "reach": 398, "anguloSillin": 74.2, "anguloDireccion": 72.2, "biela": 172.5, "potencia": 110, "manillar": 430}
+  ]},
+  {"marca": "Cannondale", "modelo": "Synapse Carbon", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/5b48f7d273697a00140370b7-cannondale-bikes-synapse-carbon", "oficial": false, "tallas": [
+    {"talla": "44", "alturaMin": 152, "alturaMax": 162, "tubo": 407, "stack": 510, "reach": 366, "anguloSillin": 73, "anguloDireccion": 69.8},
+    {"talla": "48", "alturaMin": 157, "alturaMax": 167, "tubo": 407, "stack": 530, "reach": 371, "anguloSillin": 73, "anguloDireccion": 70.9},
+    {"talla": "51", "alturaMin": 165, "alturaMax": 175, "tubo": 443, "stack": 550, "reach": 376, "anguloSillin": 73, "anguloDireccion": 71.3},
+    {"talla": "54", "alturaMin": 170, "alturaMax": 180, "tubo": 480, "stack": 570, "reach": 381, "anguloSillin": 73, "anguloDireccion": 71.3},
+    {"talla": "56", "alturaMin": 175, "alturaMax": 185, "tubo": 520, "stack": 590, "reach": 387, "anguloSillin": 73, "anguloDireccion": 71.3},
+    {"talla": "58", "alturaMin": 182, "alturaMax": 193, "tubo": 550, "stack": 610, "reach": 393, "anguloSillin": 73, "anguloDireccion": 71.3},
+    {"talla": "61", "alturaMin": 190, "alturaMax": 203, "tubo": 590, "stack": 640, "reach": 402, "anguloSillin": 73, "anguloDireccion": 71.3}
+  ]},
+  {"marca": "Cannondale", "modelo": "SuperSix EVO", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/5b48e33f73697a0014037051-cannondale-bikes-supersix-evo", "oficial": false, "tallas": [
+    {"talla": "44", "alturaMin": 144, "alturaMax": 154, "tubo": 400, "stack": 495, "reach": 373, "anguloSillin": 74.5, "anguloDireccion": 70.9, "biela": 165, "potencia": 80, "manillar": 380},
+    {"talla": "48", "alturaMin": 152, "alturaMax": 162, "tubo": 429, "stack": 508, "reach": 376, "anguloSillin": 74, "anguloDireccion": 71.2, "biela": 165, "potencia": 90, "manillar": 380},
+    {"talla": "50", "alturaMin": 157, "alturaMax": 167, "tubo": 448, "stack": 520, "reach": 379, "anguloSillin": 74, "anguloDireccion": 71.2, "biela": 165, "potencia": 90, "manillar": 380},
+    {"talla": "52", "alturaMin": 165, "alturaMax": 175, "tubo": 467, "stack": 532, "reach": 383, "anguloSillin": 74, "anguloDireccion": 71.2, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "54", "alturaMin": 170, "alturaMax": 180, "tubo": 490, "stack": 545, "reach": 387, "anguloSillin": 74, "anguloDireccion": 71.2, "biela": 170, "potencia": 100, "manillar": 380},
+    {"talla": "56", "alturaMin": 177, "alturaMax": 185, "tubo": 510, "stack": 565, "reach": 393, "anguloSillin": 73.5, "anguloDireccion": 73, "biela": 170, "potencia": 100, "manillar": 380},
+    {"talla": "58", "alturaMin": 182, "alturaMax": 193, "tubo": 532, "stack": 585, "reach": 398, "anguloSillin": 73, "anguloDireccion": 73, "biela": 172.5, "potencia": 110, "manillar": 400},
+    {"talla": "61", "alturaMin": 190, "alturaMax": 200, "tubo": 570, "stack": 615, "reach": 406, "anguloSillin": 72.5, "anguloDireccion": 73, "biela": 172.5, "potencia": 110, "manillar": 400}
+  ]},
+  {"marca": "Cannondale", "modelo": "CAAD13", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/cannondale-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "44", "alturaMin": 157, "alturaMax": 165, "stack": 505, "reach": 370},
+    {"talla": "48", "alturaMin": 160, "alturaMax": 170, "stack": 520, "reach": 374},
+    {"talla": "51", "alturaMin": 165, "alturaMax": 175, "stack": 535, "reach": 378},
+    {"talla": "54", "alturaMin": 170, "alturaMax": 180, "stack": 555, "reach": 384},
+    {"talla": "56", "alturaMin": 177, "alturaMax": 185, "stack": 575, "reach": 389},
+    {"talla": "58", "alturaMin": 182, "alturaMax": 192, "stack": 595, "reach": 395},
+    {"talla": "60", "alturaMin": 187, "alturaMax": 198, "stack": 615, "reach": 400},
+    {"talla": "62", "alturaMin": 195, "alturaMax": 205, "stack": 635, "reach": 406}
+  ]},
+  {"marca": "Canyon", "modelo": "Endurace CF", "tipo": "ROAD", "fuente": "https://www.canyon.com/en-us/productpdf/geometry/?pid=3707", "oficial": true, "tallas": [
+    {"talla": "3XS", "alturaMax": 158, "tubo": 402, "stack": 510, "reach": 350, "anguloSillin": 73.5, "anguloDireccion": 70.5, "biela": 165},
+    {"talla": "2XS", "alturaMin": 158, "alturaMax": 164, "tubo": 432, "stack": 529, "reach": 354, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 165},
+    {"talla": "XS", "alturaMin": 164, "alturaMax": 170, "tubo": 462, "stack": 548, "reach": 370, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 170},
+    {"talla": "S", "alturaMin": 170, "alturaMax": 177, "tubo": 492, "stack": 568, "reach": 375, "anguloSillin": 73.5, "anguloDireccion": 72, "biela": 172.5},
+    {"talla": "M", "alturaMin": 177, "alturaMax": 184, "tubo": 522, "stack": 590, "reach": 378, "anguloSillin": 73.5, "anguloDireccion": 73, "biela": 172.5},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 191, "tubo": 552, "stack": 611, "reach": 387, "anguloSillin": 73.5, "anguloDireccion": 73, "biela": 175},
+    {"talla": "XL", "alturaMin": 191, "alturaMax": 197, "tubo": 582, "stack": 637, "reach": 405, "anguloSillin": 73.5, "anguloDireccion": 73.25, "biela": 175},
+    {"talla": "2XL", "alturaMin": 197, "tubo": 612, "stack": 656, "reach": 414, "anguloSillin": 73.5, "anguloDireccion": 73.25, "biela": 175}
+  ]},
+  {"marca": "Canyon", "modelo": "Ultimate CF SL", "tipo": "ROAD", "fuente": "https://www.canyon.com/en-us/productpdf/geometry/?pid=3790", "oficial": true, "tallas": [
+    {"talla": "3XS", "alturaMax": 160, "tubo": 390, "stack": 483, "reach": 358, "anguloSillin": 73.9, "anguloDireccion": 70.2, "biela": 165},
+    {"talla": "2XS", "alturaMin": 160, "alturaMax": 166, "tubo": 420, "stack": 498, "reach": 372, "anguloSillin": 73.9, "anguloDireccion": 71.5, "biela": 165},
+    {"talla": "XS", "alturaMin": 166, "alturaMax": 172, "tubo": 450, "stack": 520, "reach": 378, "anguloSillin": 73.9, "anguloDireccion": 71.2, "biela": 170},
+    {"talla": "S", "alturaMin": 172, "alturaMax": 178, "tubo": 480, "stack": 539, "reach": 390, "anguloSillin": 73.9, "anguloDireccion": 72.8, "biela": 170},
+    {"talla": "M", "alturaMin": 178, "alturaMax": 184, "tubo": 510, "stack": 560, "reach": 393, "anguloSillin": 73.9, "anguloDireccion": 73.3, "biela": 172.5},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 190, "tubo": 540, "stack": 580, "reach": 401, "anguloSillin": 73.9, "anguloDireccion": 73.5, "biela": 172.5},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 196, "tubo": 570, "stack": 606, "reach": 419, "anguloSillin": 73.9, "anguloDireccion": 73.5, "biela": 175},
+    {"talla": "2XL", "alturaMin": 196, "tubo": 600, "stack": 624, "reach": 429, "anguloSillin": 73.9, "anguloDireccion": 73.8, "biela": 175}
+  ]},
+  {"marca": "Canyon", "modelo": "Aeroad CF SLX", "tipo": "ROAD", "fuente": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4531&isComplexCustomization=false", "oficial": true, "tallas": [
+    {"talla": "2XS", "alturaMax": 166, "tubo": 441, "stack": 498, "reach": 372, "anguloSillin": 73.5, "anguloDireccion": 70, "biela": 160},
+    {"talla": "XS", "alturaMin": 166, "alturaMax": 172, "tubo": 471, "stack": 520, "reach": 378, "anguloSillin": 73.5, "anguloDireccion": 71.2, "biela": 160},
+    {"talla": "S", "alturaMin": 172, "alturaMax": 178, "tubo": 501, "stack": 539, "reach": 390, "anguloSillin": 73.5, "anguloDireccion": 72.8, "biela": 165},
+    {"talla": "M", "alturaMin": 178, "alturaMax": 184, "tubo": 531, "stack": 560, "reach": 393, "anguloSillin": 73.5, "anguloDireccion": 73.25, "biela": 165},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 190, "tubo": 561, "stack": 580, "reach": 401, "anguloSillin": 73.5, "anguloDireccion": 73.3, "biela": 170},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 196, "tubo": 591, "stack": 606, "reach": 419, "anguloSillin": 73.5, "anguloDireccion": 73.5, "biela": 170},
+    {"talla": "2XL", "alturaMin": 196, "tubo": 621, "stack": 624, "reach": 429, "anguloSillin": 73.5, "anguloDireccion": 73.8, "biela": 170}
+  ]},
+  {"marca": "Canyon", "modelo": "Grizl AL", "tipo": "GRAVEL", "fuente": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4020&isComplexCustomization=false", "oficial": true, "tallas": [
+    {"talla": "3XS", "alturaMax": 158, "tubo": 402, "stack": 512, "reach": 372, "anguloSillin": 73.5, "anguloDireccion": 69, "biela": 165, "potencia": 50, "manillar": 400},
+    {"talla": "2XS", "alturaMin": 158, "alturaMax": 166, "tubo": 432, "stack": 522, "reach": 377, "anguloSillin": 73.5, "anguloDireccion": 69.75, "biela": 165, "potencia": 60, "manillar": 400},
+    {"talla": "XS", "alturaMin": 166, "alturaMax": 172, "tubo": 462, "stack": 537, "reach": 382, "anguloSillin": 73.5, "anguloDireccion": 70.5, "biela": 165, "potencia": 70, "manillar": 400},
+    {"talla": "S", "alturaMin": 172, "alturaMax": 178, "tubo": 492, "stack": 556, "reach": 397, "anguloSillin": 73.5, "anguloDireccion": 70.25, "biela": 170, "potencia": 70, "manillar": 420},
+    {"talla": "M", "alturaMin": 178, "alturaMax": 184, "tubo": 522, "stack": 579, "reach": 402, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 170, "potencia": 80, "manillar": 440},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 189, "tubo": 552, "stack": 605, "reach": 409, "anguloSillin": 73.5, "anguloDireccion": 72, "biela": 175, "potencia": 90, "manillar": 440},
+    {"talla": "XL", "alturaMin": 189, "alturaMax": 194, "tubo": 582, "stack": 626, "reach": 427, "anguloSillin": 73.5, "anguloDireccion": 72.5, "biela": 175, "potencia": 90, "manillar": 460},
+    {"talla": "2XL", "alturaMin": 194, "tubo": 612, "stack": 644, "reach": 436, "anguloSillin": 73.5, "anguloDireccion": 72.5, "biela": 175, "potencia": 100, "manillar": 460}
+  ]},
+  {"marca": "Canyon", "modelo": "Grizl CF", "tipo": "GRAVEL", "fuente": "https://www.canyon.com/en-pl/productpdf/geometry/?pid=4141&amp=&isComplexCustomization=false", "oficial": true, "tallas": [
+    {"talla": "2XS", "alturaMax": 166, "tubo": 432, "stack": 550, "reach": 369, "anguloSillin": 73.5, "anguloDireccion": 68.8, "biela": 170, "potencia": 50, "manillar": 420},
+    {"talla": "XS", "alturaMin": 166, "alturaMax": 172, "tubo": 462, "stack": 559, "reach": 380, "anguloSillin": 73.5, "anguloDireccion": 69.5, "biela": 170, "potencia": 50, "manillar": 420},
+    {"talla": "S", "alturaMin": 172, "alturaMax": 178, "tubo": 492, "stack": 578, "reach": 388, "anguloSillin": 73.5, "anguloDireccion": 70.5, "biela": 170, "potencia": 60, "manillar": 420},
+    {"talla": "M", "alturaMin": 178, "alturaMax": 184, "tubo": 522, "stack": 596, "reach": 404, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 172.5, "potencia": 60, "manillar": 440},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 190, "tubo": 552, "stack": 619, "reach": 420, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 172.5, "potencia": 60, "manillar": 440},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 196, "tubo": 582, "stack": 638, "reach": 429, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 175, "potencia": 70, "manillar": 440},
+    {"talla": "2XL", "alturaMin": 196, "tubo": 612, "stack": 660, "reach": 448, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 175, "potencia": 70, "manillar": 440}
+  ]},
+  {"marca": "Canyon", "modelo": "Grail CF SL", "tipo": "GRAVEL", "fuente": "https://www.canyon.com/en-us/productpdf/geometry/?pid=3577", "oficial": true, "tallas": [
+    {"talla": "2XS", "alturaMax": 169, "tubo": 420, "stack": 545, "reach": 372, "anguloSillin": 73.5, "anguloDireccion": 69.5, "biela": 170},
+    {"talla": "XS", "alturaMin": 167, "alturaMax": 175, "tubo": 450, "stack": 556, "reach": 385, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 170},
+    {"talla": "S", "alturaMin": 172, "alturaMax": 181, "tubo": 480, "stack": 573, "reach": 394, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 170},
+    {"talla": "M", "alturaMin": 179, "alturaMax": 187, "tubo": 510, "stack": 591, "reach": 411, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 172.5},
+    {"talla": "L", "alturaMin": 185, "alturaMax": 193, "tubo": 540, "stack": 613, "reach": 427, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 172.5},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 199, "tubo": 570, "stack": 633, "reach": 435, "anguloSillin": 73.5, "anguloDireccion": 71.8, "biela": 175},
+    {"talla": "2XL", "alturaMin": 196, "tubo": 600, "stack": 655, "reach": 454, "anguloSillin": 73.5, "anguloDireccion": 71.8, "biela": 175}
+  ]},
+  {"marca": "Canyon", "modelo": "Endurace Young Hero", "tipo": "ROAD", "fuente": "https://www.canyon.com/en-de/road-bikes/youth-road-bikes/road-youth-endurace/endurace-young-hero/4285.html", "oficial": true, "infantil": true, "tallas": [
+    {"talla": "3XS", "alturaMin": 151, "alturaMax": 158, "tubo": 402, "stack": 510, "reach": 350, "anguloSillin": 73.5, "anguloDireccion": 70.5, "biela": 160, "potencia": 60, "manillar": 380},
+    {"talla": "2XS", "alturaMin": 158, "alturaMax": 164, "tubo": 432, "stack": 529, "reach": 354, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 160, "potencia": 70, "manillar": 380}
+  ]},
+  {"marca": "Canyon", "modelo": "Grand Canyon Young Hero", "tipo": "MTB", "fuente": "https://www.canyon.com/en-se/mountain-bikes/trail-bikes/grand-canyon/grand-canyon-al/grand-canyon-al-young-hero/4396.html", "oficial": true, "infantil": true, "tallas": [
+    {"talla": "2XS", "alturaMin": 149, "alturaMax": 158, "tubo": 387, "stack": 573, "reach": 390, "anguloSillin": 75, "anguloDireccion": 66, "manillar": 700},
+    {"talla": "XS", "alturaMin": 158, "alturaMax": 166, "tubo": 387, "stack": 587, "reach": 410, "anguloSillin": 75, "anguloDireccion": 66, "manillar": 700}
+  ]},
+  {"marca": "Canyon", "modelo": "Grand Canyon Young Hero 24", "tipo": "MTB", "fuente": "https://www.canyon.com/en-co/mountain-bikes/trail-bikes/grand-canyon/grand-canyon-al/grand-canyon-young-hero-24/4397.html", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 125, "alturaMax": 145, "tubo": 320, "stack": 490, "reach": 345, "anguloSillin": 73, "anguloDireccion": 66, "potencia": 45, "manillar": 640}
+  ]},
+  {"marca": "Cube", "modelo": "Acid 240 Disc", "tipo": "MTB", "fuente": "https://www.cube.eu/cube-acid-240-disc-actionteam/851500", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 118, "alturaMax": 136, "entrepiernaMin": 52, "tubo": 309, "stack": 534, "reach": 349, "anguloSillin": 72.4, "anguloDireccion": 72, "biela": 127, "potencia": 40, "manillar": 580}
+  ]},
+  {"marca": "Cube", "modelo": "Nuroad", "tipo": "GRAVEL", "fuente": "https://www.cube.eu/cube-nuroad-race-royalgreen-n-black/129450", "oficial": true, "tallas": [
+    {"talla": "XS", "tubo": 470, "stack": 527, "reach": 385, "anguloSillin": 75.7, "anguloDireccion": 69, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "S", "tubo": 500, "stack": 555, "reach": 385, "anguloSillin": 74.7, "anguloDireccion": 70, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "M", "tubo": 530, "stack": 589, "reach": 390, "anguloSillin": 73.9, "anguloDireccion": 71.5, "biela": 170, "potencia": 90, "manillar": 420},
+    {"talla": "L", "tubo": 550, "stack": 610, "reach": 389, "anguloSillin": 73, "anguloDireccion": 72, "biela": 170, "potencia": 100, "manillar": 440},
+    {"talla": "XL", "tubo": 570, "stack": 631, "reach": 397, "anguloSillin": 73, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 100, "manillar": 440},
+    {"talla": "XXL", "tubo": 590, "stack": 652, "reach": 406, "anguloSillin": 73, "anguloDireccion": 73, "biela": 172.5, "potencia": 110, "manillar": 460}
+  ]},
+  {"marca": "Frog", "modelo": "Road 58", "tipo": "ROAD", "fuente": "https://www.wheelbase.co.uk/information/bike-sizing-chart/frog-sizing-chart/", "oficial": false, "infantil": true, "rueda": 20, "tallas": [
+    {"talla": "Única", "entrepiernaMin": 58}
+  ]},
+  {"marca": "Frog", "modelo": "Road 67", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/68aec89b262b5b001b3cdd16-frog-bikes-road-67", "oficial": false, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "entrepiernaMin": 67, "tubo": 365, "stack": 440, "reach": 325, "anguloSillin": 73, "anguloDireccion": 73, "biela": 127, "potencia": 38, "manillar": 340}
+  ]},
+  {"marca": "Frog", "modelo": "Road 70", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/65fb684958c907001b35f8c6-frog-bikes-road-70", "oficial": false, "infantil": true, "rueda": 26, "tallas": [
+    {"talla": "Única", "entrepiernaMin": 70, "tubo": 432, "stack": 476, "reach": 356, "anguloSillin": 73, "anguloDireccion": 73, "biela": 146, "potencia": 60, "manillar": 360}
+  ]},
+  {"marca": "Giant", "modelo": "TCR Advanced", "tipo": "ROAD", "fuente": "https://static.giant-bicycles.com/pdf/giant-tcr-advanced-disc-1-en-gb-3598.pdf", "oficial": true, "guiaTallas": "https://bike-room.com/blogs/size-guides/giant-road-bike-size-guide", "tallas": [
+    {"talla": "XS", "alturaMin": 157, "alturaMax": 165, "tubo": 425, "stack": 517, "reach": 376, "anguloSillin": 74.5, "anguloDireccion": 71, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "S", "alturaMin": 165, "alturaMax": 171, "tubo": 445, "stack": 528, "reach": 383, "anguloSillin": 74, "anguloDireccion": 72.3, "biela": 170, "potencia": 90, "manillar": 400},
+    {"talla": "M", "alturaMin": 171, "alturaMax": 177, "tubo": 470, "stack": 545, "reach": 388, "anguloSillin": 73.5, "anguloDireccion": 73, "biela": 172.5, "potencia": 100, "manillar": 420},
+    {"talla": "M/L", "alturaMin": 177, "alturaMax": 183, "tubo": 500, "stack": 562, "reach": 393, "anguloSillin": 73, "anguloDireccion": 73, "biela": 172.5, "potencia": 110, "manillar": 420},
+    {"talla": "L", "alturaMin": 183, "alturaMax": 189, "tubo": 530, "stack": 581, "reach": 402, "anguloSillin": 73, "anguloDireccion": 73, "biela": 175, "potencia": 110, "manillar": 440},
+    {"talla": "XL", "alturaMin": 189, "alturaMax": 199, "tubo": 560, "stack": 596, "reach": 412, "anguloSillin": 72.5, "anguloDireccion": 73, "biela": 175, "potencia": 120, "manillar": 440}
+  ]},
+  {"marca": "Giant", "modelo": "Defy Advanced", "tipo": "ROAD", "fuente": "https://www.giant-bicycles.com/ee/defy-advanced-2", "oficial": true, "tallas": [
+    {"talla": "XS", "alturaMin": 160, "alturaMax": 168, "tubo": 410, "stack": 527, "reach": 369, "anguloSillin": 74.5, "anguloDireccion": 70.5, "biela": 165, "potencia": 80, "manillar": 410},
+    {"talla": "S", "alturaMin": 166, "alturaMax": 174, "tubo": 445, "stack": 541, "reach": 375, "anguloSillin": 74, "anguloDireccion": 71.8, "biela": 165, "potencia": 90, "manillar": 410},
+    {"talla": "M", "alturaMin": 172, "alturaMax": 180, "tubo": 480, "stack": 558, "reach": 380, "anguloSillin": 73.5, "anguloDireccion": 72.5, "biela": 170, "potencia": 100, "manillar": 430},
+    {"talla": "M/L", "alturaMin": 178, "alturaMax": 186, "tubo": 515, "stack": 577, "reach": 384, "anguloSillin": 73, "anguloDireccion": 72.5, "biela": 170, "potencia": 100, "manillar": 430},
+    {"talla": "L", "alturaMin": 184, "alturaMax": 192, "tubo": 535, "stack": 596, "reach": 393, "anguloSillin": 73, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 110, "manillar": 450},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 198, "tubo": 565, "stack": 615, "reach": 402, "anguloSillin": 73, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 110, "manillar": 450}
+  ]},
+  {"marca": "Giant", "modelo": "Contend", "tipo": "ROAD", "fuente": "https://static.giant-bicycles.com/pdf/giant-contend-1-en-in-2496.pdf", "oficial": true, "guiaTallas": "https://bike-room.com/blogs/size-guides/giant-road-bike-size-guide", "tallas": [
+    {"talla": "XS", "alturaMin": 157, "alturaMax": 165, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "S", "alturaMin": 165, "alturaMax": 171, "tubo": 465, "stack": 541, "reach": 375, "anguloSillin": 74, "anguloDireccion": 71.8, "biela": 170, "potencia": 90, "manillar": 400},
+    {"talla": "M", "alturaMin": 171, "alturaMax": 177, "tubo": 500, "stack": 563, "reach": 378, "anguloSillin": 73.5, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 100, "manillar": 420},
+    {"talla": "M/L", "alturaMin": 177, "alturaMax": 183, "tubo": 535, "stack": 577, "reach": 384, "anguloSillin": 73, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 110, "manillar": 420},
+    {"talla": "L", "alturaMin": 183, "alturaMax": 189, "biela": 175, "potencia": 110, "manillar": 440},
+    {"talla": "XL", "alturaMin": 189, "alturaMax": 199, "biela": 175, "potencia": 110, "manillar": 440}
+  ]},
+  {"marca": "Giant", "modelo": "Revolt", "tipo": "GRAVEL", "fuente": "https://static.giant-bicycles.com/pdf/giant-revolt-1-en-au-4128.pdf", "oficial": true, "tallas": [
+    {"talla": "XS", "tubo": 430, "stack": 556, "reach": 381, "anguloSillin": 74, "anguloDireccion": 70, "biela": 170, "potencia": 50, "manillar": 420},
+    {"talla": "S", "tubo": 450, "stack": 570, "reach": 381, "anguloSillin": 73.5, "anguloDireccion": 71, "biela": 170, "potencia": 60, "manillar": 420},
+    {"talla": "M", "tubo": 470, "stack": 586, "reach": 387, "anguloSillin": 73.5, "anguloDireccion": 71.5, "biela": 172.5, "potencia": 70, "manillar": 440},
+    {"talla": "M/L", "tubo": 490, "stack": 602, "reach": 391, "anguloSillin": 73, "anguloDireccion": 72, "biela": 172.5, "potencia": 80, "manillar": 440},
+    {"talla": "L", "tubo": 510, "stack": 616, "reach": 397, "anguloSillin": 73, "anguloDireccion": 72, "biela": 175, "potencia": 80, "manillar": 460},
+    {"talla": "XL", "tubo": 530, "stack": 630, "reach": 407, "anguloSillin": 73, "anguloDireccion": 72, "biela": 175, "potencia": 90, "manillar": 460}
+  ]},
+  {"marca": "Giant", "modelo": "TCR Espoir 24", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/60c080cb46c30400226b70c4-giant-bicycles-tcr-espoir-24?version=2020&build=base", "oficial": false, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 130, "alturaMax": 150, "tubo": 350, "stack": 441, "reach": 344, "anguloSillin": 74, "anguloDireccion": 72, "biela": 152, "potencia": 70, "manillar": 380}
+  ]},
+  {"marca": "Giant", "modelo": "TCX Espoir 24", "tipo": "GRAVEL", "fuente": "https://static.giant-bicycles.com/pdf/giant-tcx-espoir-24-bs-ba-1547.pdf", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "tubo": 350, "anguloSillin": 73, "anguloDireccion": 71, "biela": 140, "potencia": 70, "manillar": 360}
+  ]},
+  {"marca": "Giant", "modelo": "XtC Jr Disc 24", "tipo": "MTB", "fuente": "https://static.giant-bicycles.com/pdf/giant-xtc-jr-disc-24-en-au-2854.pdf", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "tubo": 305, "stack": 518, "reach": 352, "anguloSillin": 72, "anguloDireccion": 70, "biela": 152, "potencia": 60}
+  ]},
+  {"marca": "Megamo", "modelo": "Raise", "tipo": "ROAD", "fuente": "https://www.megamo.com/es/bicicletas/carretera/lightweight/raise?id_regio=1", "oficial": true, "tallas": [
+    {"talla": "XS", "alturaMax": 165, "tubo": 410, "stack": 506, "reach": 376, "anguloSillin": 75.5, "anguloDireccion": 71.75, "potencia": 80, "manillar": 393},
+    {"talla": "S", "alturaMin": 165, "alturaMax": 172, "tubo": 410, "stack": 521, "reach": 383, "anguloSillin": 74.5, "anguloDireccion": 72.5, "potencia": 90, "manillar": 413},
+    {"talla": "M", "alturaMin": 170, "alturaMax": 180, "tubo": 410, "stack": 534, "reach": 384, "anguloSillin": 74, "anguloDireccion": 73, "potencia": 100, "manillar": 413},
+    {"talla": "L", "alturaMin": 180, "alturaMax": 188, "tubo": 410, "reach": 396, "anguloSillin": 74, "anguloDireccion": 73.5, "potencia": 110, "manillar": 433},
+    {"talla": "XL", "alturaMin": 188, "tubo": 410, "reach": 402, "anguloSillin": 73.5, "potencia": 120, "manillar": 453}
+  ]},
+  {"marca": "Merida", "modelo": "Scultura", "tipo": "ROAD", "fuente": "https://www.merida-bikes.com/en-gb/bike/4859/scultura-9000", "oficial": true, "tallas": [
+    {"talla": "XXS", "tubo": 435, "stack": 517, "reach": 377, "anguloSillin": 74.5, "anguloDireccion": 70.5, "biela": 165, "potencia": 90, "manillar": 380},
+    {"talla": "XS", "tubo": 458, "stack": 529, "reach": 383, "anguloSillin": 74, "anguloDireccion": 72, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "S", "tubo": 481, "stack": 542, "reach": 390, "anguloSillin": 74, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 100, "manillar": 380},
+    {"talla": "M", "tubo": 501, "stack": 557, "reach": 395, "anguloSillin": 73.5, "anguloDireccion": 73.5, "biela": 172.5, "potencia": 110, "manillar": 400},
+    {"talla": "L", "tubo": 521, "stack": 571, "reach": 400, "anguloSillin": 73, "anguloDireccion": 73.5, "biela": 172.5, "potencia": 110, "manillar": 400},
+    {"talla": "XL", "tubo": 550, "stack": 593, "reach": 409, "anguloSillin": 73, "anguloDireccion": 74, "biela": 175, "potencia": 120, "manillar": 400}
+  ]},
+  {"marca": "Merida", "modelo": "Reacto", "tipo": "ROAD", "fuente": "https://www.merida-bikes.com/en/bike/5933/reacto-6000", "oficial": true, "tallas": [
+    {"talla": "3XS", "tubo": 440, "stack": 512, "reach": 373, "anguloSillin": 75.5, "anguloDireccion": 70.5, "biela": 160, "potencia": 90, "manillar": 380},
+    {"talla": "XXS", "tubo": 470, "stack": 517, "reach": 377, "anguloSillin": 74.5, "anguloDireccion": 70.5, "biela": 165, "potencia": 90, "manillar": 380},
+    {"talla": "XS", "tubo": 500, "stack": 529, "reach": 384, "anguloSillin": 74, "anguloDireccion": 72, "biela": 165, "potencia": 90, "manillar": 380},
+    {"talla": "S", "tubo": 520, "stack": 542, "reach": 390, "anguloSillin": 74, "anguloDireccion": 72.5, "biela": 170, "potencia": 100, "manillar": 380},
+    {"talla": "M", "tubo": 540, "stack": 557, "reach": 395, "anguloSillin": 73.5, "anguloDireccion": 73.5, "biela": 170, "potencia": 110, "manillar": 400},
+    {"talla": "L", "tubo": 560, "stack": 571, "reach": 400, "anguloSillin": 73, "anguloDireccion": 73.5, "biela": 172.5, "potencia": 110, "manillar": 400},
+    {"talla": "XL", "tubo": 590, "stack": 593, "reach": 409, "anguloSillin": 73, "anguloDireccion": 74, "biela": 172.5, "potencia": 120, "manillar": 420}
+  ]},
+  {"marca": "Merida", "modelo": "Big.Nine", "tipo": "MTB", "fuente": "https://www.merida-bikes.com/pl-pl/bike/6538/bignine-3000", "oficial": true, "guiaTallas": "https://www.merida-bikes.com/fi-fi/p/service/find-your-frame-size-225.html", "tallas": [
+    {"talla": "S", "alturaMin": 157, "alturaMax": 173, "tubo": 380, "stack": 606, "reach": 432, "anguloSillin": 75.3, "anguloDireccion": 68, "biela": 170, "potencia": 60, "manillar": 760},
+    {"talla": "M", "alturaMin": 167, "alturaMax": 183, "tubo": 410, "stack": 606, "reach": 452, "anguloSillin": 75.3, "anguloDireccion": 68, "biela": 170, "potencia": 60, "manillar": 760},
+    {"talla": "L", "alturaMin": 177, "alturaMax": 190, "tubo": 440, "stack": 615, "reach": 472, "anguloSillin": 75.3, "anguloDireccion": 68, "biela": 175, "potencia": 70, "manillar": 760},
+    {"talla": "XL", "alturaMin": 187, "alturaMax": 196, "tubo": 470, "stack": 624, "reach": 492, "anguloSillin": 75.3, "anguloDireccion": 68, "biela": 175, "potencia": 70, "manillar": 760},
+    {"talla": "XXL", "alturaMin": 192, "tubo": 500, "stack": 634, "reach": 512, "anguloSillin": 75.3, "anguloDireccion": 68, "biela": 175, "potencia": 80, "manillar": 760}
+  ]},
+  {"marca": "Merida", "modelo": "Matts J. 24", "tipo": "MTB", "fuente": "https://www.merida-bikes.com/en-gb/bike/6511-9051/matts-j-24", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 129, "alturaMax": 137, "tubo": 275, "stack": 509, "reach": 335, "anguloSillin": 72, "anguloDireccion": 68, "biela": 127, "potencia": 50, "manillar": 600}
+  ]},
+  {"marca": "MMR", "modelo": "Adrenaline", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/62bda162e8f856001fb13579-mmr-bikes-adrenaline?version=2023", "oficial": false, "tallas": [
+    {"talla": "XS", "stack": 506, "reach": 366, "anguloSillin": 74},
+    {"talla": "S", "stack": 531, "reach": 375, "anguloSillin": 74},
+    {"talla": "M", "stack": 551, "reach": 383, "anguloSillin": 73.5},
+    {"talla": "L", "stack": 571, "reach": 391, "anguloSillin": 73},
+    {"talla": "XL", "stack": 595, "reach": 401, "anguloSillin": 72.5}
+  ]},
+  {"marca": "Orbea", "modelo": "Orca", "tipo": "ROAD", "fuente": "https://www.orbea.com/es-es/bicicletas/carretera/orca/cat/orca-m30i", "oficial": true, "guiaTallas": "https://www.orbea.com/downloads/products/Tech_AVANT_H_ES.pdf", "tallas": [
+    {"talla": "47", "alturaMin": 155, "alturaMax": 160, "tubo": 440, "stack": 506, "reach": 370, "anguloSillin": 74.5, "anguloDireccion": 71, "biela": 165, "potencia": 80, "manillar": 360},
+    {"talla": "49", "alturaMin": 160, "alturaMax": 166, "tubo": 460, "stack": 515, "reach": 375, "anguloSillin": 74, "anguloDireccion": 71.5, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "51", "alturaMin": 167, "alturaMax": 172, "tubo": 480, "stack": 533, "reach": 380, "anguloSillin": 73.7, "anguloDireccion": 72.2, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "53", "alturaMin": 173, "alturaMax": 179, "tubo": 500, "stack": 552, "reach": 385, "anguloSillin": 73.5, "anguloDireccion": 72.8, "biela": 170, "potencia": 100, "manillar": 400},
+    {"talla": "55", "alturaMin": 180, "alturaMax": 185, "tubo": 520, "stack": 572, "reach": 391, "anguloSillin": 73.5, "anguloDireccion": 73, "biela": 172.5, "potencia": 100, "manillar": 400},
+    {"talla": "57", "alturaMin": 186, "alturaMax": 191, "tubo": 540, "stack": 590, "reach": 398, "anguloSillin": 73.2, "anguloDireccion": 73.2, "biela": 172.5, "potencia": 110, "manillar": 420},
+    {"talla": "60", "alturaMin": 192, "alturaMax": 207, "tubo": 570, "stack": 616, "reach": 404, "anguloSillin": 73.2, "anguloDireccion": 73.2, "biela": 175, "potencia": 120, "manillar": 420}
+  ]},
+  {"marca": "Orbea", "modelo": "Avant", "tipo": "ROAD", "fuente": "https://www.orbea.com/es-bo/avant-h50", "oficial": true, "guiaTallas": "https://www.orbea.com/downloads/products/Tech_AVANT_H_ES.pdf", "tallas": [
+    {"talla": "47", "alturaMin": 155, "alturaMax": 160, "tubo": 420, "stack": 525, "reach": 370, "anguloSillin": 74.5, "anguloDireccion": 70.5, "biela": 165, "potencia": 80, "manillar": 360},
+    {"talla": "49", "alturaMin": 160, "alturaMax": 166, "tubo": 445, "stack": 545, "reach": 375, "anguloSillin": 74, "anguloDireccion": 71, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "51", "alturaMin": 167, "alturaMax": 172, "tubo": 470, "stack": 565, "reach": 380, "anguloSillin": 73.75, "anguloDireccion": 71.5, "biela": 170, "potencia": 90, "manillar": 380},
+    {"talla": "53", "alturaMin": 173, "alturaMax": 179, "tubo": 495, "stack": 585, "reach": 385, "anguloSillin": 73.75, "anguloDireccion": 71.8, "biela": 170, "potencia": 100, "manillar": 400},
+    {"talla": "55", "alturaMin": 180, "alturaMax": 185, "tubo": 520, "stack": 605, "reach": 391, "anguloSillin": 73.75, "anguloDireccion": 72, "biela": 172.5, "potencia": 100, "manillar": 400},
+    {"talla": "57", "alturaMin": 186, "alturaMax": 191, "tubo": 545, "stack": 625, "reach": 398, "anguloSillin": 73.2, "anguloDireccion": 72.2, "biela": 172.5, "potencia": 110, "manillar": 420},
+    {"talla": "60", "alturaMin": 192, "alturaMax": 207, "tubo": 575, "stack": 645, "reach": 404, "anguloSillin": 73.2, "anguloDireccion": 72.5, "biela": 175, "potencia": 120, "manillar": 420}
+  ]},
+  {"marca": "Orbea", "modelo": "Alma", "tipo": "MTB", "fuente": "https://www.orbea.com/es-es/bicicletas/montana/alma/cat/alma-m20", "oficial": true, "tallas": [
+    {"talla": "S", "tubo": 390, "stack": 618.5, "reach": 405, "anguloSillin": 75.5, "anguloDireccion": 67, "biela": 170, "potencia": 60, "manillar": 760},
+    {"talla": "M", "tubo": 410, "stack": 618.5, "reach": 435, "anguloSillin": 75.5, "anguloDireccion": 67, "biela": 170, "potencia": 75, "manillar": 760},
+    {"talla": "L", "tubo": 455, "stack": 623.1, "reach": 460, "anguloSillin": 75.5, "anguloDireccion": 67, "biela": 175, "potencia": 75, "manillar": 760},
+    {"talla": "XL", "tubo": 495, "stack": 632.3, "reach": 485, "anguloSillin": 75.5, "anguloDireccion": 67, "biela": 175, "potencia": 90, "manillar": 760}
+  ]},
+  {"marca": "Orbea", "modelo": "Kimu 20", "tipo": "MTB", "fuente": "https://www.orbea.com/es-es/kimu-20-h10?color=J3", "oficial": true, "infantil": true, "rueda": 20, "guiaTallas": "https://www.orbea.com/es-es/bicicletas/junior/laufey-junior/", "tallas": [
+    {"talla": "Única", "alturaMin": 108, "alturaMax": 128, "tubo": 270, "stack": 405, "reach": 320, "anguloSillin": 74.5, "anguloDireccion": 67, "biela": 115, "potencia": 40, "manillar": 580}
+  ]},
+  {"marca": "Orbea", "modelo": "Kimu 24", "tipo": "MTB", "fuente": "https://www.orbea.com/es-es/kimu-24-h20?color=J4", "oficial": true, "infantil": true, "rueda": 24, "guiaTallas": "https://www.orbea.com/es-es/bicicletas/junior/laufey-junior/", "tallas": [
+    {"talla": "Única", "alturaMin": 121, "alturaMax": 138, "tubo": 320, "stack": 461, "reach": 370, "anguloSillin": 74.5, "anguloDireccion": 67, "biela": 140, "potencia": 40, "manillar": 620}
+  ]},
+  {"marca": "Orbea", "modelo": "MX 24 Team Disc", "tipo": "MTB", "fuente": "https://bikeinsights.com/bikes/5e90c5c0b713a8001778ac54-orbea-mx?version=2024&build=24-team-disc", "oficial": false, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 125, "alturaMax": 150, "tubo": 300, "stack": 456, "reach": 355, "anguloSillin": 74, "anguloDireccion": 68, "biela": 152, "manillar": 540}
+  ]},
+  {"marca": "Scott", "modelo": "Addict", "tipo": "ROAD", "fuente": "https://asset-misc.scott-sports.com/Add/Addict_Manual_A4_2026_Scott-Sports_EN_2267141.pdf", "oficial": true, "tallas": [
+    {"talla": "47", "tubo": 435, "stack": 522, "reach": 372, "anguloSillin": 75, "anguloDireccion": 71.3},
+    {"talla": "49", "tubo": 455, "stack": 534, "reach": 378, "anguloSillin": 75, "anguloDireccion": 71.8},
+    {"talla": "52", "tubo": 475, "stack": 557, "reach": 382, "anguloSillin": 74.5, "anguloDireccion": 72},
+    {"talla": "54", "tubo": 495, "stack": 578, "reach": 386, "anguloSillin": 74, "anguloDireccion": 72.2},
+    {"talla": "56", "tubo": 515, "stack": 599, "reach": 389, "anguloSillin": 73.5, "anguloDireccion": 72.5},
+    {"talla": "58", "tubo": 535, "stack": 619, "reach": 394, "anguloSillin": 73.1, "anguloDireccion": 73},
+    {"talla": "61", "tubo": 565, "stack": 638, "reach": 402, "anguloSillin": 73, "anguloDireccion": 73}
+  ]},
+  {"marca": "Scott", "modelo": "Scale", "tipo": "MTB", "fuente": "https://asset-misc.scott-sports.com/Sca/Scale_Manual_A4_2023_BIKE_SCOTT-Sports_EN_2027701_2.pdf", "oficial": true, "tallas": [
+    {"talla": "S", "stack": 596.1, "reach": 420.3, "anguloSillin": 75, "anguloDireccion": 67.4},
+    {"talla": "M", "stack": 605.3, "reach": 442.8, "anguloSillin": 75, "anguloDireccion": 67.4},
+    {"talla": "L", "stack": 614.6, "reach": 463.3, "anguloSillin": 75, "anguloDireccion": 67.4},
+    {"talla": "XL", "stack": 623.8, "reach": 492.9, "anguloSillin": 75, "anguloDireccion": 67.4},
+    {"talla": "XXL", "stack": 623.8, "reach": 512.9, "anguloSillin": 75, "anguloDireccion": 67.4}
+  ]},
+  {"marca": "Scott", "modelo": "Scale 24", "tipo": "MTB", "fuente": "https://www.scott-sports.com/za/en/product/scott-scale-24-bike", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "biela": 140, "potencia": 50, "manillar": 560}
+  ]},
+  {"marca": "Scott", "modelo": "Scale Pro 600", "tipo": "MTB", "fuente": "https://www.scott-sports.com/be/en/product/scott-scale-pro-600-bike", "oficial": true, "infantil": true, "rueda": 26, "tallas": [
+    {"talla": "Única", "alturaMin": 135, "alturaMax": 145}
+  ]},
+  {"marca": "Specialized", "modelo": "Allez", "tipo": "ROAD", "fuente": "https://bikeinsights.com/bikes/64cfed12eb814e001b263951-specialized-bicycles-allez-comp?version=2026&build=shimano-105", "oficial": false, "guiaTallas": "https://bike-room.com/blogs/size-guides/specialized-road-bike-size-guide", "tallas": [
+    {"talla": "44", "alturaMin": 150, "alturaMax": 158, "tubo": 430, "stack": 519, "reach": 356, "anguloSillin": 75.25, "anguloDireccion": 69.5, "biela": 165, "potencia": 70, "manillar": 360},
+    {"talla": "49", "alturaMin": 155, "alturaMax": 163, "tubo": 460, "stack": 536, "reach": 359, "anguloSillin": 75.25, "anguloDireccion": 70.5, "biela": 165, "potencia": 80, "manillar": 380},
+    {"talla": "52", "alturaMin": 161, "alturaMax": 170, "tubo": 490, "stack": 552, "reach": 364, "anguloSillin": 73.25, "anguloDireccion": 71, "biela": 170, "potencia": 90, "manillar": 400},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "tubo": 510, "stack": 569, "reach": 370, "anguloSillin": 73.25, "anguloDireccion": 72, "biela": 172.5, "potencia": 100, "manillar": 420},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "tubo": 530, "stack": 590, "reach": 378, "anguloSillin": 73.25, "anguloDireccion": 72.5, "biela": 172.5, "potencia": 100, "manillar": 420},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 187, "tubo": 550, "stack": 610, "reach": 386, "anguloSillin": 73.25, "anguloDireccion": 73, "biela": 175, "potencia": 110, "manillar": 440},
+    {"talla": "61", "alturaMin": 185, "alturaMax": 195, "tubo": 580, "stack": 643, "reach": 392, "anguloSillin": 73.25, "anguloDireccion": 73, "biela": 175, "potencia": 110, "manillar": 440}
+  ]},
+  {"marca": "Specialized", "modelo": "Allez Sprint", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/specialized-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "49", "alturaMin": 155, "alturaMax": 163, "stack": 508, "reach": 378},
+    {"talla": "52", "alturaMin": 161, "alturaMax": 170, "stack": 520, "reach": 383},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "stack": 537, "reach": 387},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "stack": 558, "reach": 398},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 187, "stack": 584, "reach": 405},
+    {"talla": "61", "alturaMin": 185, "alturaMax": 195, "stack": 605, "reach": 411}
+  ]},
+  {"marca": "Specialized", "modelo": "Tarmac SL8", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/specialized-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "44", "alturaMin": 150, "alturaMax": 158, "stack": 501, "reach": 366},
+    {"talla": "49", "alturaMin": 155, "alturaMax": 163, "stack": 514, "reach": 375},
+    {"talla": "52", "alturaMin": 161, "alturaMax": 170, "stack": 527, "reach": 380},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "stack": 544, "reach": 384},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "stack": 565, "reach": 395},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 187, "stack": 591, "reach": 402},
+    {"talla": "61", "alturaMin": 185, "alturaMax": 195, "stack": 612, "reach": 408}
+  ]},
+  {"marca": "Specialized", "modelo": "Roubaix SL8", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/specialized-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "44", "alturaMin": 150, "alturaMax": 158, "stack": 543, "reach": 353},
+    {"talla": "49", "alturaMin": 155, "alturaMax": 163, "stack": 549, "reach": 363},
+    {"talla": "52", "alturaMin": 161, "alturaMax": 170, "stack": 566, "reach": 370},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "stack": 585, "reach": 381},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "stack": 605, "reach": 389},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 187, "stack": 630, "reach": 397},
+    {"talla": "61", "alturaMin": 185, "alturaMax": 195, "stack": 665, "reach": 403},
+    {"talla": "64", "alturaMin": 196, "alturaMax": 205, "stack": 685, "reach": 409}
+  ]},
+  {"marca": "Specialized", "modelo": "Jett 20", "tipo": "MTB", "fuente": "https://bikeinsights.com/bike-geometries/609b640f58cc81001cf3ef72-2021-specialized-bicycles-jett-20-20", "oficial": false, "infantil": true, "rueda": 20, "tallas": [
+    {"talla": "Única", "tubo": 290, "stack": 398, "reach": 295, "anguloSillin": 73, "anguloDireccion": 69, "biela": 105, "potencia": 35, "manillar": 580}
+  ]},
+  {"marca": "Specialized", "modelo": "Jett 24", "tipo": "MTB", "fuente": "https://www.specialized.com/ca/en/jett-24/p/216939", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "tubo": 330, "stack": 459, "reach": 325, "anguloSillin": 73, "anguloDireccion": 69, "biela": 130, "potencia": 35, "manillar": 600}
+  ]},
+  {"marca": "Trek", "modelo": "Émonda", "tipo": "ROAD", "fuente": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/%C3%A9monda/%C3%A9monda-sl/%C3%A9monda-sl-5/a/36974/?colorCode=greydark", "oficial": true, "guiaTallas": "https://bike-room.com/blogs/size-guides/trek-road-bike-size-guide", "tallas": [
+    {"talla": "47", "alturaMin": 152, "alturaMax": 159, "tubo": 424, "stack": 507, "reach": 373, "anguloSillin": 74.6, "anguloDireccion": 72.1},
+    {"talla": "50", "alturaMin": 157, "alturaMax": 164, "tubo": 453, "stack": 521, "reach": 378, "anguloSillin": 74.6, "anguloDireccion": 72.1},
+    {"talla": "52", "alturaMin": 162, "alturaMax": 169, "tubo": 483, "stack": 533, "reach": 383, "anguloSillin": 74.2, "anguloDireccion": 72.8},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "tubo": 496, "stack": 541, "reach": 386, "anguloSillin": 73.7, "anguloDireccion": 73},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "tubo": 525, "stack": 563, "reach": 391, "anguloSillin": 73.3, "anguloDireccion": 73.5},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 186, "tubo": 553, "stack": 581, "reach": 396, "anguloSillin": 73, "anguloDireccion": 73.8},
+    {"talla": "60", "alturaMin": 184, "alturaMax": 191, "tubo": 573, "stack": 601, "reach": 399, "anguloSillin": 72.8, "anguloDireccion": 73.9},
+    {"talla": "62", "alturaMin": 189, "alturaMax": 195, "tubo": 593, "stack": 620, "reach": 403, "anguloSillin": 72.5, "anguloDireccion": 73.9}
+  ]},
+  {"marca": "Trek", "modelo": "Domane SLR", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/trek-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "47", "alturaMin": 152, "alturaMax": 159, "stack": 527, "reach": 364},
+    {"talla": "50", "alturaMin": 157, "alturaMax": 164, "stack": 546, "reach": 368},
+    {"talla": "52", "alturaMin": 162, "alturaMax": 169, "stack": 561, "reach": 371},
+    {"talla": "54", "alturaMin": 167, "alturaMax": 175, "stack": 575, "reach": 374},
+    {"talla": "56", "alturaMin": 173, "alturaMax": 181, "stack": 591, "reach": 377},
+    {"talla": "58", "alturaMin": 179, "alturaMax": 186, "stack": 611, "reach": 380},
+    {"talla": "60", "alturaMin": 184, "alturaMax": 191, "stack": 632, "reach": 383},
+    {"talla": "62", "alturaMin": 189, "alturaMax": 195, "stack": 656, "reach": 386}
+  ]},
+  {"marca": "Trek", "modelo": "Madone SLR", "tipo": "ROAD", "fuente": "https://bike-room.com/blogs/size-guides/trek-road-bike-size-guide", "oficial": false, "tallas": [
+    {"talla": "XS", "alturaMin": 152, "alturaMax": 158, "stack": 507, "reach": 370},
+    {"talla": "S", "alturaMin": 158, "alturaMax": 163, "stack": 530, "reach": 378},
+    {"talla": "M", "alturaMin": 162, "alturaMax": 173, "stack": 546, "reach": 384},
+    {"talla": "M/L", "alturaMin": 173, "alturaMax": 179, "stack": 562, "reach": 389},
+    {"talla": "L", "alturaMin": 179, "alturaMax": 188, "stack": 582, "reach": 394},
+    {"talla": "XL", "alturaMin": 188, "alturaMax": 199, "stack": 610, "reach": 402}
+  ]},
+  {"marca": "Trek", "modelo": "Marlin", "tipo": "MTB", "fuente": "https://bikeinsights.com/bikes/5eb033b530c55e001701bc73-trek-bikes-marlin", "oficial": false, "guiaTallas": "https://bike-size.com/size-charts/trek", "tallas": [
+    {"talla": "XS", "alturaMin": 147, "alturaMax": 155, "tubo": 340, "stack": 563, "reach": 390, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 160, "potencia": 35, "manillar": 690},
+    {"talla": "S", "alturaMin": 153, "alturaMax": 165, "tubo": 370, "stack": 572, "reach": 415, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 170, "potencia": 35, "manillar": 720},
+    {"talla": "M", "alturaMin": 163, "alturaMax": 175, "tubo": 420, "stack": 609, "reach": 440, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 170, "potencia": 50, "manillar": 750},
+    {"talla": "M/L", "alturaMin": 173, "alturaMax": 183, "tubo": 435, "stack": 614, "reach": 455, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 170, "potencia": 50, "manillar": 750},
+    {"talla": "L", "alturaMin": 178, "alturaMax": 188, "tubo": 450, "stack": 618, "reach": 470, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 170, "potencia": 50, "manillar": 750},
+    {"talla": "XL", "alturaMin": 185, "alturaMax": 196, "tubo": 500, "stack": 637, "reach": 495, "anguloSillin": 74, "anguloDireccion": 66.5, "biela": 170, "potencia": 60, "manillar": 750}
+  ]},
+  {"marca": "Triban", "modelo": "RC 120", "tipo": "ROAD", "fuente": "https://www.decathlon.es/es/p/bicicleta-de-carretera-aluminio-freno-de-disco-triban-rc-120-azul-gris-claro/302301/c200m8619132", "oficial": true, "tallas": [
+    {"talla": "XS", "alturaMin": 155, "alturaMax": 165, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "S", "alturaMin": 165, "alturaMax": 173, "biela": 170, "potencia": 80, "manillar": 400},
+    {"talla": "M", "alturaMin": 173, "alturaMax": 182, "biela": 170, "potencia": 100, "manillar": 420},
+    {"talla": "L", "alturaMin": 182, "alturaMax": 190, "biela": 170, "potencia": 110, "manillar": 420},
+    {"talla": "XL", "alturaMin": 190, "alturaMax": 200, "biela": 170, "potencia": 110, "manillar": 440}
+  ]},
+  {"marca": "Triban", "modelo": "100 niños 26\"", "tipo": "ROAD", "fuente": "https://www.decathlon.es/es/p/bicicleta-de-carretera-ninos-26-pulgadas-triban-100-roja-9-12-anos/_/R-p-332056", "oficial": true, "infantil": true, "rueda": 26, "tallas": [
+    {"talla": "Única", "alturaMin": 135, "alturaMax": 150, "tubo": 360, "anguloDireccion": 71, "biela": 152, "potencia": 60, "manillar": 380}
+  ]},
+  {"marca": "Van Rysel", "modelo": "GRVL 500 niños 26\"", "tipo": "GRAVEL", "fuente": "https://www.decathlon.es/es/p/bicicleta-gravel-ninos-26-pulgadas-triban-520-9-12-anos/_/R-p-332560", "oficial": true, "infantil": true, "rueda": 26, "tallas": [
+    {"talla": "Única", "alturaMin": 135, "alturaMax": 150, "tubo": 355, "anguloDireccion": 69, "biela": 152, "potencia": 60}
+  ]},
+  {"marca": "Van Rysel", "modelo": "RCR", "tipo": "ROAD", "fuente": "https://www.decathlon.com/products/van-rysel-rcr-force-axs-power-road-bike-350280", "oficial": true, "tallas": [
+    {"talla": "XS", "alturaMin": 152, "alturaMax": 160},
+    {"talla": "S", "alturaMin": 160, "alturaMax": 173},
+    {"talla": "M", "alturaMin": 170, "alturaMax": 180},
+    {"talla": "L", "alturaMin": 178, "alturaMax": 188},
+    {"talla": "XL", "alturaMin": 185, "alturaMax": 196}
+  ]},
+  {"marca": "woom", "modelo": "EXPLORE 4", "tipo": "MTB", "fuente": "https://woom.com/en_INT/bikes/explore-4", "oficial": true, "infantil": true, "rueda": 20, "tallas": [
+    {"talla": "Única", "alturaMin": 115, "alturaMax": 130, "biela": 110, "manillar": 550}
+  ]},
+  {"marca": "woom", "modelo": "EXPLORE 5", "tipo": "MTB", "fuente": "https://woom.com/en_INT/bikes/explore-6", "oficial": true, "infantil": true, "rueda": 24, "tallas": [
+    {"talla": "Única", "alturaMin": 125, "alturaMax": 145}
+  ]},
+  {"marca": "woom", "modelo": "EXPLORE 6", "tipo": "MTB", "fuente": "https://woom.com/en_INT/bikes/explore-6", "oficial": true, "infantil": true, "rueda": 26, "tallas": [
+    {"talla": "Única", "alturaMin": 140, "alturaMax": 165, "biela": 150, "manillar": 620}
+  ]}
+]

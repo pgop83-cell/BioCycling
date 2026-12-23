@@ -10,6 +10,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 enum class Component(val label: String) {
+    FRAME("Talla de la bici"),
     CRANK("Bielas"),
     SADDLE_HEIGHT("Altura del sillín"),
     SETBACK("Retroceso del sillín"),
@@ -89,6 +90,9 @@ data class FitResult(
 object FitEngine {
     private const val SEAT_ANGLE = 74.0
     private const val HEAD_ANGLE = 72.0
+
+    /** Lo que ocupan la tapa de la dirección y media potencia, en mm. */
+    private const val HEADSET_STACK = 30.0
 
     fun rad(d: Double) = d * PI / 180
 
@@ -192,6 +196,28 @@ object FitEngine {
         return Cockpit(shoulder, elbow, hand, bar)
     }
 
+    /** Altura de sillín objetivo en cm con esas bielas, o con las suyas ideales si no se conocen. */
+    fun saddleTarget(rider: Rider, d: Discipline, crankMm: Double?, currentYear: Int): Double =
+        saddleHeight(rider.inseamCm, crankMm ?: crankTargetMm(rider.inseamCm), rider.age(currentYear), d).target
+
+    /** Centro del manillar objetivo, en cm desde el pedalier. */
+    fun barTarget(rider: Rider, d: Discipline, crankMm: Double?, currentYear: Int): Point =
+        compute(rider, Bike("", discipline = d, crankMm = crankMm), currentYear).geometry.bar
+
+    /** Resuelve la potencia (de -6°) y los espaciadores que llevan el manillar a [bar] con ese cuadro. */
+    fun stemFit(stackMm: Double, reachMm: Double, headAngle: Double?, bar: Point, small: Boolean): StemFit {
+        val head = headAngle ?: HEAD_ANGLE
+        val stemAng = rad(90 - head - 6)
+        val dx = bar.x * 10 - reachMm
+        val dy = bar.y * 10 - stackMm
+        val ch = cos(rad(head))
+        val sh = sin(rad(head))
+        // L·cos(a) − s·cos(dirección) = dx ; L·sin(a) + s·sin(dirección) = dy
+        val det = cos(stemAng) * sh + sin(stemAng) * ch
+        val steerer = (dy * cos(stemAng) - dx * sin(stemAng)) / det
+        return StemFit((dx * sh + dy * ch) / det, steerer - HEADSET_STACK, if (small) 30.0 else 35.0)
+    }
+
     fun compute(rider: Rider, bike: Bike, currentYear: Int): FitResult {
         val age = rider.age(currentYear)
         val minor = age < 18
@@ -201,6 +227,12 @@ object FitEngine {
         val targets = postureTargets(rider, d, currentYear)
         val warnings = mutableListOf<String>()
         val recs = mutableListOf<Recommendation>()
+
+        // --- Talla
+        bike.frame?.let { frame ->
+            val v = SizeAdvisor.judge(rider, frame, d, currentYear)
+            if (v.match != SizeMatch.UNKNOWN) recs += frameRecommendation(rider, frame, v, minor, warnings)
+        }
 
         // --- Bielas
         val crankTarget = crankTargetMm(rider.inseamCm)
@@ -215,7 +247,7 @@ object FitEngine {
             current = bike.crankMm?.let { "${fmt(it)} mm" },
             status = when {
                 bike.crankMm == null -> Status.UNKNOWN
-                crankTooLong && bike.crankMm > crankTarget + 15 -> Status.ADJUST
+                crankTooLong && bike.crankMm > crankTarget + 20 -> Status.ADJUST
                 bike.crankMm in crankMin..crankMax -> Status.OK
                 else -> Status.WATCH
             },
@@ -231,7 +263,7 @@ object FitEngine {
             evidence = Evidence.MODERATE,
             sources = listOf(Source.MARTIN_KIDS, Source.BURRUS),
         )
-        if (crankTooLong && bike.crankMm > crankTarget + 15) {
+        if (crankTooLong && bike.crankMm > crankTarget + 20) {
             warnings += "Las bielas son ${fmt(bike.crankMm - crankTarget)} mm más largas de lo recomendable para su pierna. Es lo primero que cambiaría si aparece dolor de rodilla o cadera."
         }
 
@@ -361,7 +393,7 @@ object FitEngine {
 
         // --- Potencia y espaciadores a partir del cuadro
         if (bike.stackMm != null && bike.reachMm != null) {
-            recs += stemRecommendation(bike.stackMm, bike.reachMm, mid.bar, small, warnings)
+            recs += stemRecommendation(stemFit(bike.stackMm, bike.reachMm, bike.headAngle, mid.bar, small), bike, warnings)
         }
 
         // --- Anchura del manillar
@@ -374,14 +406,16 @@ object FitEngine {
             Discipline.URBAN -> 0.36 * rider.heightCm
         }
         val widthMargin = if (dropBar) 2.0 else 4.0
+        // En crecimiento, y en montaña, un manillar algo más ancho es normal.
+        val widthOver = if (!dropBar) 8.0 else if (minor) 4.0 else 2.5
         val widthDelta = bike.barWidthCm?.let { widthTarget - it }
-        val widthOk = bike.barWidthCm?.let { abs(it - widthTarget) <= widthMargin }
+        val widthOk = bike.barWidthCm?.let { it in (widthTarget - widthMargin)..(widthTarget + widthOver) }
         recs += Recommendation(
             Component.BAR_WIDTH,
             target = "${fmt(round(widthTarget))} cm",
-            range = "${fmt(round(widthTarget - widthMargin))} a ${fmt(round(widthTarget + widthMargin))} cm",
+            range = "${fmt(round(widthTarget - widthMargin))} a ${fmt(round(widthTarget + widthOver))} cm",
             current = bike.barWidthCm?.let { "${fmt(it)} cm" },
-            status = statusOf(widthOk, widthDelta, if (dropBar) 4.0 else 8.0),
+            status = estimated(statusOf(widthOk, widthDelta, if (dropBar) 6.0 else 12.0), Component.BAR_WIDTH in bike.stock),
             delta = widthDelta,
             action = when {
                 widthDelta == null -> "Mide el manillar y compáralo con la anchura de los hombros."
@@ -442,44 +476,70 @@ object FitEngine {
         return FitResult(sorted, targets, geometry, warnings)
     }
 
-    private fun stemRecommendation(stackMm: Double, reachMm: Double, bar: Point, small: Boolean, warnings: MutableList<String>): Recommendation {
-        // Potencia de -6°: 12° sobre la horizontal con una dirección de 72°.
-        val stemAng = rad(90 - HEAD_ANGLE - 6)
-        val dx = bar.x * 10 - reachMm
-        val dy = bar.y * 10 - stackMm
-        val ch = cos(rad(HEAD_ANGLE))
-        val shh = sin(rad(HEAD_ANGLE))
-        // L·cos(a) − s·cos(72) = dx ; L·sin(a) + s·sin(72) = dy
-        val det = cos(stemAng) * shh + sin(stemAng) * ch
-        val length = (dx * shh + dy * ch) / det
-        val steerer = (dy * cos(stemAng) - dx * sin(stemAng)) / det
-        // La tapa de la dirección y media potencia ocupan unos 30 mm.
-        val spacers = steerer - 30
-        val minLen = if (small) 30.0 else 35.0
-        val tooLong = length < minLen
-        val tooShort = length > 130
-        val tooLow = spacers > 45
-        val tooHigh = spacers < -15
-        val stemRounded = round(length / 10) * 10
-        val ok = !tooLong && !tooShort && !tooLow && !tooHigh
-        if (tooLong) warnings += "Este cuadro le queda largo: ni con una potencia muy corta llegaría cómodo al manillar. Convendría una talla menos."
-        if (tooShort) warnings += "Este cuadro se le ha quedado corto: haría falta una potencia demasiado larga. Convendría una talla más."
+    private fun frameRecommendation(rider: Rider, frame: BikeSize, v: SizeVerdict, minor: Boolean, warnings: MutableList<String>): Recommendation {
+        val big = v.match == SizeMatch.BIG
+        val small = v.match == SizeMatch.SMALL
+        val nearTop = minor && !big && !small && frame.heightMax != null && frame.heightMax - rider.heightCm <= 3
+        if (nearTop) warnings += "Está cerca del tope de esta talla (${fmt(frame.heightMax!!)} cm). Cuando dé otro estirón tocará cambiar de bici."
+        val off = when {
+            big -> (frame.heightMin?.minus(rider.heightCm)) ?: frame.inseamMin?.minus(rider.inseamCm)
+            small -> frame.heightMax?.let { rider.heightCm - it }
+            else -> null
+        }
+        return Recommendation(
+            Component.FRAME,
+            target = when { big -> "Le queda grande"; small -> "Se le queda pequeña"; else -> "Es de su talla" },
+            range = frame.heightText?.let { "Ciclistas de ${it.replaceFirstChar(Char::lowercase)}" },
+            current = if (frame.name.startsWith("Ú")) "Talla única" else "Talla ${frame.name}",
+            status = when { !big && !small -> Status.OK; off != null && off in 0.0..2.0 -> Status.WATCH; else -> Status.ADJUST },
+            delta = when { big -> -1.0; small -> 1.0; else -> null },
+            action = v.why + when {
+                big -> " Mejor una más pequeña: con una bici grande se llega peor a los frenos y al suelo."
+                small -> " Mejor una más grande."
+                nearTop -> " Le queda poco: vigílalo en cada medida."
+                else -> ""
+            },
+            howToMeasure = "La talla viene en una pegatina del cuadro, casi siempre en el tubo del sillín.",
+            why = "Es la base de todo: sillín, potencia y espaciadores solo corrigen unos centímetros.",
+            evidence = Evidence.PRACTICE,
+            sources = listOf(Source.BRITISH_CYCLING),
+        )
+    }
+
+    private fun stemRecommendation(f: StemFit, bike: Bike, warnings: MutableList<String>): Recommendation {
+        val ok = !f.frameTooLong && !f.frameTooShort && !f.headTooLow
+        if (f.frameTooLong) warnings += "Este cuadro le queda largo: ni con una potencia muy corta llegaría cómodo al manillar. Convendría una talla menos."
+        if (f.frameTooShort) warnings += "Este cuadro se le ha quedado corto: haría falta una potencia demasiado larga. Convendría una talla más."
+        val target = round(f.lengthMm.coerceIn(f.minLengthMm, StemFit.MAX_LENGTH) / 10) * 10
+        val spacers = max(0.0, round(f.spacersMm.coerceAtMost(40.0) / 5) * 5)
+        // En montaña y paseo las potencias cortas son normales: solo importa si es larga.
+        val dropBar = bike.discipline == Discipline.ROAD || bike.discipline == Discipline.GRAVEL
+        val delta = bike.stemMm?.let { target - it }?.let { if (it > 0 && !dropBar) 0.0 else it }
+        val shown = if (delta == 0.0) bike.stemMm else target
+        val change = delta != null && abs(delta) > 10
         return Recommendation(
             Component.STEM,
-            target = if (ok) "Potencia de ${fmt(stemRounded)} mm y ${fmt(max(0.0, round(spacers / 5) * 5))} mm de espaciadores" else "Este cuadro no encaja del todo",
-            range = null,
-            current = null,
-            status = if (ok) Status.OK else Status.WATCH,
-            delta = null,
+            target = "Potencia de ${fmt(shown)} mm y ${fmt(spacers)} mm de espaciadores",
+            range = "${fmt(shown - 10)} a ${fmt(shown + 10)} mm",
+            current = bike.stemMm?.let { "${fmt(it)} mm" },
+            status = when {
+                delta != null && abs(delta) > 20 -> estimated(Status.ADJUST, Component.STEM in bike.stock)
+                !ok || change -> Status.WATCH
+                else -> Status.OK
+            },
+            delta = delta,
             action = when {
-                tooLong -> "El manillar tendría que quedar más cerca de lo que permite el cuadro."
-                tooShort -> "El manillar tendría que quedar más lejos de lo razonable con este cuadro."
-                tooLow -> "La dirección queda baja: usa una potencia con ángulo hacia arriba o un manillar con elevación."
-                tooHigh -> "La dirección queda alta para la posición calculada: quita todos los espaciadores. Ir algo más erguido no hace daño."
+                f.frameTooLong -> "Es la más corta razonable, y aun así el manillar queda algo lejos con este cuadro."
+                f.frameTooShort -> "Es la más larga razonable, y aun así el manillar queda algo cerca con este cuadro."
+                change && delta < 0 -> "La que lleva es larga: cámbiala por una de unos ${fmt(target)} mm para acercar el manillar."
+                change -> "La que lleva es corta: una de unos ${fmt(target)} mm le dará más sitio."
+                f.headTooLow -> "La dirección queda baja: usa una potencia con ángulo hacia arriba o un manillar con elevación."
+                f.headTooHigh -> "La dirección queda alta para la posición calculada: quita todos los espaciadores. Ir algo más erguido no hace daño."
+                delta != null -> "La que lleva le vale."
                 else -> "Es una estimación con potencia de -6°. Comprueba siempre las dos medidas del manillar."
             },
-            howToMeasure = "Calculado con el stack y el reach del cuadro que da el fabricante.",
-            why = "Traduce la posición del manillar a piezas concretas para este cuadro.",
+            howToMeasure = "Del centro de la dirección al centro del manillar. Suele venir escrito en la propia potencia.",
+            why = "Traduce la posición del manillar a piezas concretas, con el stack y el reach de su cuadro.",
             evidence = Evidence.PRACTICE,
             sources = emptyList(),
         )
@@ -502,6 +562,9 @@ object FitEngine {
         val head = c.shoulder + Point(b.trunk * 0.46 * cos(headDir), b.trunk * 0.46 * sin(headDir))
         return FitGeometry(sh, crank, saddle, c.bar, c.hand, hip, c.shoulder, c.elbow, knee, ankle, pedal, head)
     }
+
+    /** Un valor de serie que nadie ha medido en la bici avisa, pero no manda cambiar. */
+    private fun estimated(s: Status, stock: Boolean) = if (stock && s == Status.ADJUST) Status.WATCH else s
 
     private fun statusOf(ok: Boolean?, delta: Double?, big: Double): Status = when {
         ok == null || delta == null -> Status.UNKNOWN

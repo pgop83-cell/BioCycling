@@ -87,7 +87,7 @@ fun PainMapScreen(rider: Rider?, onBack: () -> Unit, onZone: (PainZone) -> Unit)
 }
 
 @Composable
-private fun BodyMap(w: Dp, h: Dp, onSpot: (BodySpot) -> Unit, kneeOpen: Boolean, painful: Set<PainZone>) {
+private fun BodyMap(w: Dp, h: Dp, onSpot: ((BodySpot) -> Unit)?, kneeOpen: Boolean, painful: Set<PainZone>) {
     Box(Modifier.fillMaxSize()) {
         val u = h * 0.92f / 100
         val top = h * 0.07f
@@ -96,14 +96,21 @@ private fun BodyMap(w: Dp, h: Dp, onSpot: (BodySpot) -> Unit, kneeOpen: Boolean,
             val x = if (s.x < 100) w * .25f + u * (s.x - 50) else w * .75f + u * (s.x - 150)
             val y = top + u * s.y
             val hot = s.zones.any { it in painful } || (s == BodySpot.KNEE && kneeOpen)
+            if (onSpot == null && !hot) return@forEach
             Box(
-                Modifier.offset(x - 24.dp, y - 24.dp).size(48.dp).clip(CircleShape).clickable(role = Role.Button) { onSpot(s) }.semantics { contentDescription = s.label },
+                Modifier.offset(x - 24.dp, y - 24.dp).size(48.dp).clip(CircleShape).then(if (onSpot != null) Modifier.clickable(role = Role.Button) { onSpot(s) } else Modifier).semantics { contentDescription = s.label },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.size(if (hot) 30.dp else 22.dp).clip(CircleShape).background(Ink.bad.copy(alpha = if (hot) 1f else .85f)).border(3.dp, Ink.white, CircleShape))
+                Box(Modifier.size(if (onSpot == null) 20.dp else if (hot) 30.dp else 22.dp).clip(CircleShape).background(Ink.bad.copy(alpha = if (hot) 1f else .85f)).border(3.dp, Ink.white, CircleShape))
             }
         }
     }
+}
+
+/** Silueta por delante y por detrás con las zonas señaladas en rojo. */
+@Composable
+fun BodyDots(zones: Set<PainZone>, modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier) { BodyMap(maxWidth, maxHeight, null, false, zones) }
 }
 
 @Composable

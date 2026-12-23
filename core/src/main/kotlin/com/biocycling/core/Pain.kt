@@ -89,21 +89,23 @@ object PainAdvisor {
 
     fun guide(zone: PainZone): PainGuide = guides.first { it.zone == zone }
 
+    /** Si corregir [delta] va en el mismo sentido que el arreglo propuesto para ese dolor. */
+    fun agrees(fix: PainFix, c: Component, delta: Double): Boolean = when (c) {
+        Component.SADDLE_HEIGHT -> (delta > 0 && fix.direction == Direction.UP) || (delta < 0 && fix.direction == Direction.DOWN)
+        // La diferencia de altura es "cm por debajo": negativa significa subir el manillar.
+        Component.BAR_HEIGHT -> delta < 0 && fix.direction == Direction.UP
+        Component.REACH, Component.CRANK -> (delta < 0 && fix.direction == Direction.SHORTER) || (delta > 0 && fix.direction == Direction.LONGER)
+        Component.SETBACK -> (delta > 0 && fix.direction == Direction.BACK) || (delta < 0 && fix.direction == Direction.FORWARD)
+        Component.BAR_WIDTH -> true
+        else -> false
+    }
+
     /** Cruza el dolor con el estudio de la bici y devuelve lo que coincide. */
     fun matches(guide: PainGuide, fit: FitResult): List<String> = guide.fixes.mapNotNull { fix ->
         val r = fit[fix.component] ?: return@mapNotNull null
         val delta = r.delta ?: return@mapNotNull null
         if (r.status == Status.OK) return@mapNotNull null
-        val fits = when (fix.component) {
-            Component.SADDLE_HEIGHT -> (delta > 0 && fix.direction == Direction.UP) || (delta < 0 && fix.direction == Direction.DOWN)
-            // La diferencia de altura es "cm por debajo": negativa significa subir el manillar.
-            Component.BAR_HEIGHT -> delta < 0 && fix.direction == Direction.UP
-            Component.REACH, Component.CRANK -> (delta < 0 && fix.direction == Direction.SHORTER) || (delta > 0 && fix.direction == Direction.LONGER)
-            Component.SETBACK -> (delta > 0 && fix.direction == Direction.BACK) || (delta < 0 && fix.direction == Direction.FORWARD)
-            Component.BAR_WIDTH -> true
-            else -> false
-        }
-        if (fits) "${r.component.label}: ahora ${r.current}, recomendado ${r.target}. ${r.action}" else null
+        if (agrees(fix, r.component, delta)) "${r.component.label}: ahora ${r.current}, recomendado ${r.target}. ${r.action}" else null
     }
 
     private const val STEP = "Cambia una sola cosa cada vez, 5 mm como mucho, y espera dos o tres salidas."

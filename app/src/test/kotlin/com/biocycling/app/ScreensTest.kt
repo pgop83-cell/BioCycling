@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,13 +24,15 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import com.biocycling.app.art.ExerciseArt
 import com.biocycling.app.data.RiderStore
-import com.biocycling.app.ui.BikeForm
+import com.biocycling.app.ui.BikePicker
 import com.biocycling.app.ui.BioTheme
 import com.biocycling.app.ui.CameraGuide
 import com.biocycling.app.ui.FitScreen
 import com.biocycling.app.ui.HomeScreen
 import com.biocycling.app.ui.InfoScreen
 import com.biocycling.app.ui.Ink
+import com.biocycling.app.ui.LookupPanel
+import com.biocycling.app.ui.LookupState
 import com.biocycling.app.ui.PainDetailScreen
 import com.biocycling.app.ui.PainMapScreen
 import com.biocycling.app.ui.ReportScreen
@@ -39,6 +42,7 @@ import com.biocycling.app.ui.WorkingScreen
 import com.biocycling.app.update.UpdateState
 import com.biocycling.core.AngleRange
 import com.biocycling.core.Bike
+import com.biocycling.core.Catalog
 import com.biocycling.core.Component
 import com.biocycling.core.Correction
 import com.biocycling.core.Discipline
@@ -57,6 +61,7 @@ import com.biocycling.core.Release
 import com.biocycling.core.ReleaseAsset
 import com.biocycling.core.Rider
 import com.biocycling.core.Status
+import com.biocycling.core.WebGeometry
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -71,7 +76,7 @@ import java.io.File
 class ScreensTest {
     @get:Rule val rule = createComposeRule()
 
-    private val bike = Bike("b", "Orbea", "Orca 24", Discipline.ROAD, crankMm = 165.0, saddleHeightCm = 52.0, setbackCm = 5.0, noseToBarCm = 47.0, dropCm = 3.0)
+    private val bike = Bike("b", "Conor", "WRC 24", Discipline.ROAD, crankMm = 165.0, saddleHeightCm = 52.0, setbackCm = 5.0, noseToBarCm = 47.0, dropCm = 3.0)
     private val kid = Rider("k1", "Lucía", RiderStore.year - 11, 143.0, 66.0, level = Level.REGULAR, measuredOnEpochDay = RiderStore.today - 100, bikes = listOf(bike), pains = setOf(PainZone.KNEE_FRONT))
     private val adult = Rider("a7", "Marcos", RiderStore.year - 34, 178.0, 84.0, level = Level.ADVANCED, measuredOnEpochDay = RiderStore.today)
 
@@ -120,19 +125,69 @@ class ScreensTest {
 
     @Test fun ficha() = shot("04-ficha") { RiderScreen(kid, {}, {}, {}, {}, {}, {}, {}) }
 
-    @Test fun formularioBici() {
-        shot("05-bici") { BikeForm(kid, null, {}, {}, {}) }
-        scrollTo("Rellena lo que puedas"); snap("05-bici-medidas")
+    private fun tap(text: String, substring: Boolean = false) {
+        rule.mainClock.autoAdvance = true
+        rule.onAllNodes(hasText(text, substring = substring)).onFirst().performScrollTo().performClick()
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(300)
+    }
+
+    @Test fun elegirBici() {
+        var saved: Bike? = null
+        shot("05-bici-marcas") { BikePicker(kid, null, {}, { saved = it }, {}) }
+        tap("Orbea"); snap("05-bici-modelos")
+        tap("MX 24 Team Disc"); snap("05-bici-talla-unica")
+        rule.onNodeWithText("Ver cómo tiene que ir").performClick()
+        assertEquals("MX 24 Team Disc", saved!!.model)
+        assertEquals(152.0, saved!!.crankMm!!, 0.0)
+        assertEquals(Discipline.MTB, saved!!.discipline)
+    }
+
+    @Test fun elegirTallaAdulto() {
+        var saved: Bike? = null
+        shot("05-bici-x") { BikePicker(adult, null, {}, { saved = it }, {}) }
+        rule.onNodeWithText("Busca marca o modelo").performTextInput("orca"); snap("05-bici-buscar")
+        tap("Orbea Orca"); snap("05-bici-tallas")
+        rule.onNodeWithText("Ver cómo tiene que ir").performClick()
+        assertEquals("53", saved!!.frame!!.name)
+    }
+
+    @Test fun biciQueNoEsta() {
+        var saved: Bike? = null
+        shot("05-bici-y") { BikePicker(kid, null, {}, { saved = it }, {}) }
+        rule.onNodeWithText("Busca marca o modelo").performTextInput("Conor WRC Junior"); snap("05-bici-no-esta")
+        tap("Escribir mi bici"); snap("05-bici-escribir")
+        tap("Seguir sin buscarla")
+        assertEquals("Conor" to "WRC Junior", saved!!.brand to saved!!.model)
+    }
+
+    @Test fun buscandoEnInternet() = shot("05-bici-web") {
+        val g = WebGeometry(Catalog.models.first { it.model == "Orca" }.sizes, "https://www.orbea.com/es-es/orca", "Orca M30i, Orbea")
+        Column {
+            listOf(LookupState.Searching("Mirando orbea.com"), LookupState.Found(g, true), LookupState.Manual(true), LookupState.Offline).forEach { LookupPanel(it, Modifier.padding(8.dp), {}, {}, {}) }
+        }
     }
 
     @Test fun ajusteNino() {
-        shot("06-ajuste") { FitScreen(kid, kid.bikes.first(), {}, {}, {}) }
+        shot("06-ajuste") { FitScreen(kid, kid.bikes.first(), {}, {}, {}, {}, {}) }
+        scrollTo("Son relaciones"); snap("06-ajuste-riesgos")
         scrollTo("Cómo hacer los cambios"); snap("06-ajuste-abajo")
     }
 
-    @Test fun ajusteAdulto() = shot("06-ajuste-adulto") { FitScreen(adult, Bike("c", "Trek", "Domane 56", crankMm = 172.5, stackMm = 575.0, reachMm = 380.0), {}, {}, {}) }
+    @Test fun compararMedidaActual() {
+        val state = androidx.compose.runtime.mutableStateOf(Bike("c", "Orbea", "Orca").withSize(Catalog.models.first { it.model == "Orca" }.sizes.first { it.name == "53" }, "x"))
+        shot("06-comparar-1") { FitScreen(adult, state.value, {}, {}, {}, { state.value = it }, {}) }
+        tap("¿Cómo la lleva ahora?"); snap("06-comparar-2")
+        rule.onNodeWithText("Ahora mide").performTextInput("70")
+        tap("Comparar"); snap("06-comparar-3")
+        assertEquals(70.0, state.value.saddleHeightCm!!, 0.0)
+        rule.onAllNodes(hasText("bajo", substring = true)).onFirst().assertExists()
+    }
 
-    @Test fun ajusteMtb() = shot("06-ajuste-mtb") { FitScreen(kid, Bike("c", "Scott", "Scale 24", Discipline.MTB), {}, {}, {}) }
+    @Test fun ajusteBiciGrande() = shot("06-ajuste-grande") {
+        val orca = Catalog.models.first { it.model == "Orca" }
+        FitScreen(kid, Bike("c", "Orbea", "Orca").withSize(orca.sizes.first(), orca.source), {}, {}, {}, {}, {})
+    }
 
     @Test fun mapaDolor() {
         shot("07-dolor") { PainMapScreen(kid, {}, {}) }

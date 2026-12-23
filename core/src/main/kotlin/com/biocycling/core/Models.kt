@@ -43,9 +43,45 @@ data class Bike(
     val stackMm: Double? = null,
     val reachMm: Double? = null,
     val clipless: Boolean = false,
+    /** Largo de la potencia (mm). */
+    val stemMm: Double? = null,
+    val headAngle: Double? = null,
+    /** Datos de la talla elegida, copiados aquí para que no cambien si cambia el catálogo. */
+    val frame: BikeSize? = null,
+    /** Página de donde salen las medidas del cuadro. */
+    val source: String? = null,
+    /** Piezas cuyo valor es el de serie según el fabricante y nadie ha comprobado en la bici. */
+    val stock: Set<Component> = emptySet(),
 ) {
     val displayName: String
         get() = listOf(brand, model).filter { it.isNotBlank() }.joinToString(" ").ifBlank { "Bici de ${discipline.label.lowercase()}" }
+
+    /** Pone la talla y las piezas con las que se vende. Lo medido por el usuario se conserva si no cambia de talla. */
+    fun withSize(s: BikeSize, source: String?): Bike {
+        if (frame == s) return this
+        val parts = buildSet {
+            if (s.crankMm != null) add(Component.CRANK)
+            if (s.stemMm != null) add(Component.STEM)
+            if (s.barMm != null) add(Component.BAR_WIDTH)
+        }
+        return copy(
+            frame = s, source = source, stock = parts, stackMm = s.stackMm, reachMm = s.reachMm, headAngle = s.headAngle,
+            crankMm = s.crankMm, stemMm = s.stemMm, barWidthCm = s.barMm?.div(10),
+            saddleHeightCm = null, setbackCm = null, noseToBarCm = null, dropCm = null,
+        )
+    }
+
+    /** Apunta cómo está una pieza ahora, en la unidad que usa la app para ella. */
+    fun withCurrent(c: Component, v: Double?): Bike = when (c) {
+        Component.CRANK -> copy(crankMm = v)
+        Component.SADDLE_HEIGHT -> copy(saddleHeightCm = v)
+        Component.SETBACK -> copy(setbackCm = v)
+        Component.REACH -> copy(noseToBarCm = v)
+        Component.BAR_HEIGHT -> copy(dropCm = v)
+        Component.BAR_WIDTH -> copy(barWidthCm = v)
+        Component.STEM -> copy(stemMm = v)
+        else -> this
+    }.copy(stock = stock - c)
 }
 
 /** Resultado guardado de una grabación: solo números, nunca imágenes. */

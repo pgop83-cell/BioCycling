@@ -19,7 +19,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.biocycling.app.ui.BikeForm
+import com.biocycling.app.ui.BikePicker
 import com.biocycling.app.ui.BioTheme
 import com.biocycling.app.ui.CameraGuide
 import com.biocycling.app.ui.CaptureModel
@@ -92,7 +92,7 @@ fun Main(app: App, nav: NavHostController = rememberNavController()) {
         composable("bike/{id}/{bike}") { e ->
             val r = riders.firstOrNull { it.id == e.arguments?.getString("id") } ?: return@composable
             val b = r.bikes.firstOrNull { it.id == e.arguments?.getString("bike") }
-            BikeForm(
+            BikePicker(
                 r, b, back,
                 onSave = {
                     app.store.saveBike(r.id, it)
@@ -105,7 +105,7 @@ fun Main(app: App, nav: NavHostController = rememberNavController()) {
         composable("fit/{id}/{bike}") { e ->
             val r = riders.firstOrNull { it.id == e.arguments?.getString("id") } ?: return@composable
             val b = r.bikes.firstOrNull { it.id == e.arguments?.getString("bike") } ?: return@composable
-            FitScreen(r, b, back, { nav.navigate("camera/${r.id}/${b.id}") }, { nav.navigate("bike/${r.id}/${b.id}") })
+            FitScreen(r, b, back, { nav.navigate("camera/${r.id}/${b.id}") }, { nav.navigate("bike/${r.id}/${b.id}") }, { app.store.saveBike(r.id, it) }) { nav.navigate("zone/${r.id}/${it.name}") }
         }
         composable("pain/{id}") { e ->
             val id = e.arguments?.getString("id")

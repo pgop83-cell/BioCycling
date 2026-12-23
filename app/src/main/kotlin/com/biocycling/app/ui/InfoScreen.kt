@@ -41,13 +41,15 @@ fun InfoScreen(update: UpdateState, onCheck: () -> Unit, onUpdate: () -> Unit, o
             Bullet("La IA de la cámara es MediaPipe Pose de Google. En un estudio con ciclistas tuvo un error de 3 a 6° en rodilla y cadera.")
             Bullet("El tobillo lo mide mal, así que la app no da ese ángulo.")
             Bullet("Casi todos los estudios son con adultos. Para niños se usan rangos más prudentes: espalda más alta y sillín algo más bajo al empezar.")
+            Bullet("Las medidas de las bicis vienen de sus fabricantes o de recopilaciones, y cambian de un año a otro. En cada bici puedes ver de dónde salen.")
+            Bullet("Los riesgos de una mala posición son relaciones vistas en estudios. Nadie puede predecir una lesión concreta.")
             Bullet("La anchura del manillar, las calas y la inclinación del sillín siguen la práctica habitual, con poco respaldo científico.")
         }
         Heading("Privacidad")
         Panel(color = Ink.okSoft) {
             Bullet("Los datos se guardan solo en este móvil, sin cuentas ni copias en la nube. Si borras la app, se pierden.")
             Bullet("Vídeos y fotos se analizan aquí y se borran al terminar.")
-            Bullet("Internet solo se usa para buscar versiones nuevas en GitHub.")
+            Bullet("Internet se usa para dos cosas: buscar versiones nuevas en GitHub y, si lo pides, buscar una bici. Entonces solo se envían la marca y el modelo, a DuckDuckGo y a las webs que se abren.")
         }
         Heading("Fuentes")
         Panel {

@@ -58,6 +58,7 @@ class BikeLayout(val g: FitGeometry, heightCm: Double) {
         Component.BAR_WIDTH -> g.bar + Point(10 * k, -11 * k)
         Component.LEVERS -> g.hand + Point(12 * k, 1 * k)
         Component.CLEATS -> g.pedal + Point(-14 * k, -4 * k)
+        Component.FRAME -> Point((g.saddle.x + headTop.x) / 2, headBottom.y * 0.62)
         Component.STEM -> headBottom + Point(-3 * k, -5 * k)
     }
 }
