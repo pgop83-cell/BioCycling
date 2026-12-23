@@ -9,18 +9,19 @@ import kotlin.math.round
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** Piezas en el orden en que se ajustan. */
 enum class Component(val label: String) {
     FRAME("Talla de la bici"),
     CRANK("Bielas"),
     SADDLE_HEIGHT("Altura del sillín"),
     SETBACK("Retroceso del sillín"),
     SADDLE_TILT("Inclinación del sillín"),
+    STEM("Potencia y espaciadores"),
     REACH("Distancia al manillar"),
     BAR_HEIGHT("Altura del manillar"),
     BAR_WIDTH("Anchura del manillar"),
     LEVERS("Manetas de freno"),
     CLEATS("Pies y calas"),
-    STEM("Potencia y espaciadores"),
 }
 
 /** Cuánto respaldo tiene la recomendación en los estudios consultados. */
@@ -72,11 +73,15 @@ data class FitGeometry(
     val head: Point,
 )
 
+data class StemPlan(val lengthMm: Double, val spacersMm: Double)
+
 data class FitResult(
     val recommendations: List<Recommendation>,
     val targets: PostureTargets,
     val geometry: FitGeometry,
     val warnings: List<String>,
+    /** Potencia y espaciadores redondeados a piezas que se venden, si se conoce el cuadro. */
+    val stem: StemPlan? = null,
 ) {
     operator fun get(c: Component): Recommendation? = recommendations.firstOrNull { it.component == c }
 }
@@ -392,8 +397,11 @@ object FitEngine {
         )
 
         // --- Potencia y espaciadores a partir del cuadro
+        var stem: StemPlan? = null
         if (bike.stackMm != null && bike.reachMm != null) {
-            recs += stemRecommendation(stemFit(bike.stackMm, bike.reachMm, bike.headAngle, mid.bar, small), bike, warnings)
+            val f = stemFit(bike.stackMm, bike.reachMm, bike.headAngle, mid.bar, small)
+            stem = StemPlan(roundStem(f), max(0.0, round(f.spacersMm.coerceAtMost(40.0) / 5) * 5))
+            recs += stemRecommendation(f, stem, bike, warnings)
         }
 
         // --- Anchura del manillar
@@ -405,7 +413,8 @@ object FitEngine {
             Discipline.MTB -> 0.42 * rider.heightCm
             Discipline.URBAN -> 0.36 * rider.heightCm
         }
-        val widthMargin = if (dropBar) 2.0 else 4.0
+        // Las bicis infantiles de montaña traen de serie manillares más estrechos, y no es un problema.
+        val widthMargin = if (dropBar) 2.0 else if (minor) 8.0 else 4.0
         // En crecimiento, y en montaña, un manillar algo más ancho es normal.
         val widthOver = if (!dropBar) 8.0 else if (minor) 4.0 else 2.5
         val widthDelta = bike.barWidthCm?.let { widthTarget - it }
@@ -473,7 +482,7 @@ object FitEngine {
         val order = Component.entries
         val sorted = recs.sortedBy { order.indexOf(it.component) }
         val geometry = buildGeometry(b, sh.target, crank / 10, saddle, hip, mid)
-        return FitResult(sorted, targets, geometry, warnings)
+        return FitResult(sorted, targets, geometry, warnings, stem)
     }
 
     private fun frameRecommendation(rider: Rider, frame: BikeSize, v: SizeVerdict, minor: Boolean, warnings: MutableList<String>): Recommendation {
@@ -506,12 +515,14 @@ object FitEngine {
         )
     }
 
-    private fun stemRecommendation(f: StemFit, bike: Bike, warnings: MutableList<String>): Recommendation {
+    private fun roundStem(f: StemFit) = round(f.lengthMm.coerceIn(f.minLengthMm, StemFit.MAX_LENGTH) / 10) * 10
+
+    private fun stemRecommendation(f: StemFit, plan: StemPlan, bike: Bike, warnings: MutableList<String>): Recommendation {
         val ok = !f.frameTooLong && !f.frameTooShort && !f.headTooLow
         if (f.frameTooLong) warnings += "Este cuadro le queda largo: ni con una potencia muy corta llegaría cómodo al manillar. Convendría una talla menos."
         if (f.frameTooShort) warnings += "Este cuadro se le ha quedado corto: haría falta una potencia demasiado larga. Convendría una talla más."
-        val target = round(f.lengthMm.coerceIn(f.minLengthMm, StemFit.MAX_LENGTH) / 10) * 10
-        val spacers = max(0.0, round(f.spacersMm.coerceAtMost(40.0) / 5) * 5)
+        val target = plan.lengthMm
+        val spacers = plan.spacersMm
         // En montaña y paseo las potencias cortas son normales: solo importa si es larga.
         val dropBar = bike.discipline == Discipline.ROAD || bike.discipline == Discipline.GRAVEL
         val delta = bike.stemMm?.let { target - it }?.let { if (it > 0 && !dropBar) 0.0 else it }

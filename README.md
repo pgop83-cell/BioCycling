@@ -3,7 +3,7 @@
 App de Android para ajustar la bici a cada ciclista, pensada para los niños de un club. Gratis y sin publicidad.
 
 - **Medidas** paso a paso, con un dibujo por pregunta.
-- **Su bici**: 62 modelos de 18 marcas con geometría y guía de tallas. Si no está, se escribe y la app la busca en internet y lee la tabla de la página.
+- **Su bici**: 67 modelos de 18 marcas con geometría y guía de tallas. Si no está, se escribe y la app la busca en internet y lee la tabla de la página.
 - **Riesgos**: compara cómo lleva cada pieza con cómo debería ir y dice qué zonas suele cargar esa diferencia.
 - **Posición de cada pieza**: bielas, sillín, manillar, potencia, manetas y pies, con cuánto moverla si se apunta cómo está.
 - **Cámara**: graba 15 segundos de lado y una red neuronal (MediaPipe Pose) mide rodilla, cadera, tronco, hombro y codo en cada pedalada. Los puntos se pueden corregir a mano.

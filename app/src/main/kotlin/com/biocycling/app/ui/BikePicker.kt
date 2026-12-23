@@ -30,6 +30,7 @@ import com.biocycling.app.art.CyclistArt
 import com.biocycling.app.data.RiderStore
 import com.biocycling.core.Bike
 import com.biocycling.core.BikeModel
+import com.biocycling.core.BikeSize
 import com.biocycling.core.Catalog
 import com.biocycling.core.Discipline
 import com.biocycling.core.FitEngine
@@ -38,6 +39,7 @@ import com.biocycling.core.SizeAdvisor
 import com.biocycling.core.SizeMatch
 import com.biocycling.core.SizeVerdict
 import com.biocycling.core.Status
+import com.biocycling.core.fmt
 import kotlinx.serialization.json.Json
 
 private enum class Step { BRAND, MODEL, CUSTOM, WEB, SIZE }
@@ -45,7 +47,10 @@ private enum class Step { BRAND, MODEL, CUSTOM, WEB, SIZE }
 /** Marca, modelo y talla. Lo que no esté en la lista se escribe y se comprueba en internet. */
 @Composable
 fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike) -> Unit, onDelete: () -> Unit) {
-    val known = remember(existing) { Catalog.models.firstOrNull { it.brand == existing?.brand && it.model == existing.model && existing.frame != null } }
+    val known = remember(existing) { existing?.let { b ->
+        // Las bicis guardadas sin talla, por ejemplo con la primera versión, se buscan por su nombre.
+        Catalog.models.firstOrNull { it.brand == b.brand && it.model == b.model } ?: if (b.frame == null) Catalog.match(b.brand, b.model) else null
+    } }
     var step by rememberSaveable { mutableStateOf(if (known != null) Step.SIZE else if (existing != null) Step.CUSTOM else Step.BRAND) }
     var query by rememberSaveable { mutableStateOf("") }
     var brand by rememberSaveable { mutableStateOf(existing?.brand.orEmpty()) }
@@ -54,7 +59,11 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
     // La bici elegida, del catálogo o de internet, como texto para que sobreviva si Android cierra la app.
     var picked by rememberSaveable { mutableStateOf(known?.let { Json.encodeToString(it) }) }
     var fromWeb by rememberSaveable { mutableStateOf(false) }
-    var size by rememberSaveable { mutableStateOf(existing?.frame?.name) }
+    var size by rememberSaveable { mutableStateOf(existing?.frame?.name ?: known?.sizes?.singleOrNull()?.name) }
+    var ownSize by rememberSaveable { mutableStateOf(if (known == null) existing?.frame?.name.orEmpty() else "") }
+    var stack by rememberSaveable { mutableStateOf(if (known == null) existing?.stackMm?.let(::fmt).orEmpty() else "") }
+    var reach by rememberSaveable { mutableStateOf(if (known == null) existing?.reachMm?.let(::fmt).orEmpty() else "") }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
     var clipless by rememberSaveable { mutableStateOf(existing?.clipless ?: false) }
     var confirm by remember { mutableStateOf(false) }
 
@@ -62,7 +71,8 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
     fun pick(m: BikeModel, web: Boolean) {
         picked = Json.encodeToString(m)
         fromWeb = web
-        size = SizeAdvisor.evaluate(rider, m, RiderStore.year).firstOrNull { it.match == SizeMatch.BEST }?.size?.name ?: m.sizes.singleOrNull()?.name
+        // La talla la marca la persona: preseleccionar la recomendada haría creer que es la que tiene.
+        size = m.sizes.singleOrNull()?.name
         step = Step.SIZE
     }
     fun back() {
@@ -114,6 +124,10 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
             OutlinedTextField(brand, { brand = it.take(30) }, Modifier.fillMaxWidth(), label = { Text("Marca") }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = fieldColors())
             OutlinedTextField(model, { model = it.take(40) }, Modifier.fillMaxWidth(), label = { Text("Modelo") }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = fieldColors())
             Muted("Viene escrito en el cuadro. Si sabes el año, ponlo también.")
+            remember(brand, model) { Catalog.match(brand, model) }?.let { m ->
+                Text("Esta sí la tengo, con sus tallas:", style = MaterialTheme.typography.titleMedium)
+                ModelRow(rider, m, true) { pick(m, false) }
+            }
             Text("¿De qué tipo es?", style = MaterialTheme.typography.titleMedium)
             Discipline.entries.chunked(2).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -126,13 +140,32 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
                 }
             }
             Pedals(clipless) { clipless = it }
+            Text("Si prefieres no buscarla, escribe su talla", style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(ownSize, { ownSize = it.take(12) }, Modifier.fillMaxWidth(), label = { Text("Talla") }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = fieldColors())
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                NumberField("Stack", stack, { stack = it }, "mm", Modifier.weight(1f))
+                NumberField("Reach", reach, { reach = it }, "mm", Modifier.weight(1f))
+            }
+            Muted("El stack y el reach vienen en la tabla de geometría de la marca. Con ellos la app dice qué potencia poner.")
+            error?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = Ink.bad) }
             SoftButton("Seguir sin buscarla", Modifier.fillMaxWidth()) {
+                val st = stack.toNumber()
+                val re = reach.toNumber()
+                error = when {
+                    stack.isBlank() != reach.isBlank() -> "Hacen falta los dos: stack y reach."
+                    stack.isNotBlank() && st?.let { it in 300.0..720.0 } != true -> "El stack debe estar entre 300 y 720 mm."
+                    reach.isNotBlank() && re?.let { it in 220.0..560.0 } != true -> "El reach debe estar entre 220 y 560 mm."
+                    st != null && ownSize.isBlank() -> "Escribe también la talla."
+                    else -> null
+                }
+                if (error != null) return@SoftButton
                 // Si cambia de bici, la talla y las medidas de la anterior ya no valen.
                 val same = existing != null && existing.brand == brand.trim() && existing.model == model.trim()
                 val b = if (same) base else Bike(base.id)
-                onSave(b.copy(brand = brand.trim(), model = model.trim(), discipline = type, clipless = clipless))
+                val named = b.copy(brand = brand.trim(), model = model.trim(), discipline = type, clipless = clipless)
+                onSave(if (ownSize.isBlank()) named else named.withSize((named.frame?.takeIf { it.name == ownSize.trim() } ?: BikeSize(ownSize.trim())).copy(stackMm = st, reachMm = re), null))
             }
-            Muted("Sin las medidas del cuadro, la app calcula igual dónde va cada pieza, pero no puede decir si la talla es la suya.")
+            Muted("Sin esos datos, la app calcula igual dónde va cada pieza, pero no puede decir si la talla es la suya.")
             if (existing != null) LinkButton("Borrar esta bici", color = Ink.bad) { confirm = true }
         }
 
@@ -145,7 +178,7 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
             val verdicts = remember(m, rider) { SizeAdvisor.evaluate(rider, m, RiderStore.year) }
             val chosen = verdicts.firstOrNull { it.size.name == size }
             Page("${m.brand} ${m.model}", ::back, bottom = {
-                BigButton("Ver cómo tiene que ir", Modifier.weight(1f), enabled = chosen != null) {
+                BigButton(if (chosen == null) "Marca su talla" else "Ver qué hay que hacer", Modifier.weight(1f), enabled = chosen != null) {
                     onSave(base.copy(brand = m.brand, model = m.model, discipline = m.discipline, clipless = clipless).withSize(chosen!!.size, m.source))
                 }
             }) {
@@ -153,7 +186,7 @@ fun BikePicker(rider: Rider, existing: Bike?, onBack: () -> Unit, onSave: (Bike)
                 Text(if (m.sizes.size == 1) "Esta bici solo tiene una talla" else "¿Qué talla tiene?", style = MaterialTheme.typography.titleLarge)
                 Text(
                     when {
-                        best != null && m.sizes.size > 1 -> "A ${rider.name}, con ${com.biocycling.core.fmt(rider.heightCm)} cm, le va la ${best.size.name}. Marca la que tiene su bici."
+                        best != null && m.sizes.size > 1 -> "A ${rider.name}, con ${fmt(rider.heightCm)} cm, le va la ${best.size.name}. Marca la que tiene su bici y te digo qué hay que hacer."
                         best != null -> "Por medidas, le va bien a ${rider.name}."
                         verdicts.all { it.match == SizeMatch.BIG } -> "Todavía es grande para ${rider.name}."
                         verdicts.all { it.match == SizeMatch.SMALL } -> "Se le ha quedado pequeña a ${rider.name}."
@@ -186,7 +219,7 @@ private fun NotListed(onClick: () -> Unit) = Panel(color = Ink.sky) {
 private fun ModelRow(rider: Rider, m: BikeModel, withBrand: Boolean, onClick: () -> Unit) {
     val g = remember(rider, m.discipline) { FitEngine.compute(rider, Bike("x", discipline = m.discipline), RiderStore.year).geometry }
     val hint = listOfNotNull(m.discipline.label, if (m.kids) "infantil" else null, m.wheel?.let { "ruedas de $it\"" }).joinToString(", ")
-    ChoiceRow(if (withBrand) "${m.brand} ${m.model}" else m.model, hint, false, onClick) {
+    ChoiceRow(if (withBrand) "${m.brand} ${m.model}" else m.model, "$hint\n${m.sizesText}", false, onClick) {
         CyclistArt(g, rider.heightCm, Modifier.size(92.dp, 66.dp), pedaling = false, withRider = false)
     }
 }
@@ -203,6 +236,8 @@ private fun SizeRow(v: SizeVerdict, selected: Boolean, onClick: () -> Unit) {
                     style = MaterialTheme.typography.labelLarge, color = Ink.navy,
                 )
                 Muted(v.why)
+                v.size.frameText?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Ink.navy) }
+                v.size.partsText?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Ink.navy) }
             }
         }
     })

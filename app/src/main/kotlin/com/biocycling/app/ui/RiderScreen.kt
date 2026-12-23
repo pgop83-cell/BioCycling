@@ -121,7 +121,7 @@ private fun BikePanel(r: Rider, b: Bike, onEdit: () -> Unit, onFit: () -> Unit, 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(b.displayName + b.sizeText, style = MaterialTheme.typography.titleMedium)
-                Muted("${b.discipline.label} · sillín a ${fit[Component.SADDLE_HEIGHT]!!.target}")
+                Muted(if (b.frame == null) "Falta la talla. Tócala en Editar." else "${b.discipline.label} · sillín a ${fit[Component.SADDLE_HEIGHT]!!.target}")
             }
             LinkButton("Editar", onClick = onEdit)
         }

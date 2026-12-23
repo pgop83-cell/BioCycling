@@ -26,6 +26,16 @@ data class BikeSize(
     val hasHeights get() = heightMin != null || heightMax != null
     val hasGeometry get() = stackMm != null && reachMm != null
 
+    /** Lo que se sabe de esta talla, para enseñarlo junto a ella. */
+    val frameText: String?
+        get() = listOfNotNull(
+            stackMm?.let { "stack ${fmt(it)}" }, reachMm?.let { "reach ${fmt(it)}" }, seatTubeMm?.let { "tubo del sillín ${fmt(it)}" },
+        ).takeIf { it.isNotEmpty() }?.joinToString(", ", "Cuadro: ", " mm")
+    val partsText: String?
+        get() = listOfNotNull(
+            crankMm?.let { "bielas ${fmt(it)}" }, stemMm?.let { "potencia ${fmt(it)}" }, barMm?.let { "manillar ${fmt(it)}" },
+        ).takeIf { it.isNotEmpty() }?.joinToString(", ", "De serie: ", " mm")
+
     val heightText: String?
         get() = when {
             heightMin != null && heightMax != null -> "${fmt(heightMin)} a ${fmt(heightMax)} cm"
@@ -48,7 +58,10 @@ data class BikeModel(
     @SerialName("rueda") val wheel: Int? = null,
     /** Dónde está la guía de tallas, si no es la misma página que la geometría. */
     @SerialName("guiaTallas") val sizeGuide: String? = null,
-)
+) {
+    val sizesText: String
+        get() = sizes.singleOrNull()?.let { s -> "Talla única" + s.heightText?.let { ", ${it.replaceFirstChar(Char::lowercase)}" }.orEmpty() } ?: ("Tallas " + sizes.joinToString(", ") { it.name })
+}
 
 object Catalog {
     val models: List<BikeModel> by lazy {
@@ -59,6 +72,12 @@ object Catalog {
 
     /** Minúsculas y sin acentos, para comparar textos. */
     fun plain(s: String): String = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
+
+    /** El modelo del catálogo que corresponde a un nombre escrito a mano, como "Orca M30 talla 53". */
+    fun match(brand: String, model: String): BikeModel? {
+        val words = plain("$brand $model").split(Regex("[^a-z0-9]+"))
+        return models.filter { m -> plain("${m.brand} ${m.model}").split(Regex("[^a-z0-9]+")).filter { it.isNotEmpty() }.all { it in words } }.maxByOrNull { it.model.length }
+    }
 
     /** Modelos que contienen todas las palabras escritas. */
     fun search(query: String): List<BikeModel> {

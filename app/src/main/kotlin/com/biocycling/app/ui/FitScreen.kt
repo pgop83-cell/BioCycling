@@ -18,11 +18,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +44,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.biocycling.app.art.BikeLayout
 import com.biocycling.app.art.CyclistArt
+import com.biocycling.app.art.FaceArt
 import com.biocycling.app.art.SceneScale
 import com.biocycling.app.data.RiderStore
 import com.biocycling.core.Bike
@@ -48,6 +52,7 @@ import com.biocycling.core.Component
 import com.biocycling.core.FitEngine
 import com.biocycling.core.FitResult
 import com.biocycling.core.PainZone
+import com.biocycling.core.Plan
 import com.biocycling.core.Recommendation
 import com.biocycling.core.Rider
 import com.biocycling.core.Risk
@@ -60,10 +65,9 @@ import com.biocycling.core.fmt
 fun FitScreen(rider: Rider, bike: Bike, onBack: () -> Unit, onCamera: () -> Unit, onEditBike: () -> Unit, onBike: (Bike) -> Unit, onZone: (PainZone) -> Unit) {
     val context = LocalContext.current
     val fit = remember(rider, bike) { FitEngine.compute(rider, bike, RiderStore.year) }
-    val first = fit.recommendations.firstOrNull { it.status == Status.ADJUST } ?: fit[Component.SADDLE_HEIGHT]!!
+    val steps = remember(fit, bike) { Plan.steps(fit, bike, Plan.bestSize(rider, bike, RiderStore.year)) }
     val risks = remember(fit) { RiskAdvisor.risks(fit) }
-    var chosen by rememberSaveable { mutableStateOf(first.component) }
-    val selected = fit[chosen] ?: first
+    var chosen by rememberSaveable { mutableStateOf<Component?>(null) }
     val number = { c: Component -> fit.recommendations.indexOfFirst { it.component == c } + 1 }
 
     Page("Ajustar la bici", onBack, bottom = { BigButton("Comprobar con la cámara", Modifier.weight(1f), color = Ink.navy, onClick = onCamera) }) {
@@ -71,32 +75,42 @@ fun FitScreen(rider: Rider, bike: Bike, onBack: () -> Unit, onCamera: () -> Unit
             Text(bike.displayName + bike.sizeText, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             LinkButton("Cambiar", onClick = onEditBike)
         }
-        Text("Así tiene que ir. Toca un número para ver cada pieza.", style = MaterialTheme.typography.bodyLarge)
-        Box(Modifier.fillMaxWidth().aspectRatio(1.18f).clip(RoundedCornerShape(24.dp)).background(Ink.sky)) {
-            CyclistArt(fit.geometry, rider.heightCm, Modifier.fillMaxSize(), pedaling = false, highlight = selected.component, jersey = jerseyFor(rider.id))
-            Markers(fit, rider.heightCm, selected.component, number) { chosen = it }
+        if (bike.frame == null) {
+            Panel(color = Ink.watchSoft) {
+                Text("Falta la talla de la bici", style = MaterialTheme.typography.titleMedium)
+                Text("Con la talla, la app dice si es la suya y qué potencia y espaciadores poner.", style = MaterialTheme.typography.bodyMedium)
+                BigButton("Elegir la talla", Modifier.fillMaxWidth(), onClick = onEditBike)
+            }
         }
-        Detail(selected, number(selected.component), risks.firstOrNull { it.component == selected.component }, bike, onBike)
-        if (risks.isNotEmpty()) RiskSection(risks, onZone) { chosen = it }
-        fit.warnings.forEach { Panel(color = Ink.watchSoft) { Text(it, style = MaterialTheme.typography.bodyMedium) } }
-
-        Heading("Todas las piezas")
-        Panel(padding = 6.dp) {
-            fit.recommendations.forEach { r ->
-                Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (r == selected) Ink.sky else Ink.white)
-                        .clickable(role = Role.Button) { chosen = r.component }.padding(horizontal = 10.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Badge(number(r.component), r.status, false)
-                    Column(Modifier.weight(1f)) {
-                        Text(r.component.label, style = MaterialTheme.typography.titleSmall)
-                        Text(r.target, style = MaterialTheme.typography.bodyMedium, color = Ink.slate)
+        Box(Modifier.fillMaxWidth().aspectRatio(1.18f).clip(RoundedCornerShape(24.dp)).background(Ink.sky)) {
+            CyclistArt(fit.geometry, rider.heightCm, Modifier.fillMaxSize(), pedaling = false, highlight = chosen, jersey = jerseyFor(rider.id))
+            Markers(fit, rider.heightCm, chosen, number) { chosen = it }
+        }
+        Heading("Qué hay que hacer")
+        Muted("En este orden. Toca un paso para ver cómo se mide o para apuntar cómo lo lleva.")
+        steps.forEach { step ->
+            if (step.component == chosen) {
+                val into = remember { BringIntoViewRequester() }
+                LaunchedEffect(Unit) { into.bringIntoView() }
+                Box(Modifier.bringIntoViewRequester(into)) {
+                    Detail(fit[step.component]!!, number(step.component), step.text, risks.firstOrNull { it.component == step.component }, bike, onBike)
+                }
+            } else {
+                Panel(padding = 12.dp, onClick = { chosen = step.component }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Badge(number(step.component), step.status, false)
+                        Column(Modifier.weight(1f)) {
+                            Text(step.component.label, style = MaterialTheme.typography.titleSmall, color = Ink.slate)
+                            Text(step.text, style = MaterialTheme.typography.bodyLarge)
+                        }
+                        if (step.status == Status.ADJUST || step.status == Status.WATCH) FaceArt(step.status, Modifier.size(26.dp))
                     }
-                    if (r.status != Status.UNKNOWN) StatusTag(r.status)
                 }
             }
         }
+        if (risks.isNotEmpty()) RiskSection(risks, onZone) { chosen = it }
+        fit.warnings.forEach { Panel(color = Ink.watchSoft) { Text(it, style = MaterialTheme.typography.bodyMedium) } }
+
         Panel(color = Ink.sky) {
             Text("Cómo hacer los cambios", style = MaterialTheme.typography.titleMedium)
             Text("1. Primero el sillín, después el manillar.\n2. Una sola cosa cada vez, de 5 en 5 mm.\n3. Dos o tres salidas suaves antes del siguiente cambio.\n4. Marca con cinta la posición de antes, por si hay que volver.", style = MaterialTheme.typography.bodyMedium)
@@ -110,13 +124,13 @@ fun FitScreen(rider: Rider, bike: Bike, onBack: () -> Unit, onCamera: () -> Unit
 }
 
 private fun fitText(r: Rider, b: Bike, f: FitResult) = buildString {
-    appendLine("BioCycling: ${r.name}, ${b.displayName}")
-    f.recommendations.forEach { appendLine("${it.component.label}: ${it.target}" + (it.current?.let { c -> " (ahora $c)" } ?: "")) }
+    appendLine("BioCycling: ${r.name}, ${b.displayName}${b.sizeText}")
+    Plan.steps(f, b, Plan.bestSize(r, b, RiderStore.year)).forEachIndexed { i, s -> appendLine("${i + 1}. ${s.component.label}: ${s.text}") }
     append("Es un punto de partida. Cambios de 5 en 5 mm, y si hay dolor que no se va, al médico o fisio.")
 }
 
 @Composable
-private fun Markers(fit: FitResult, heightCm: Double, selected: Component, number: (Component) -> Int, onPick: (Component) -> Unit) {
+private fun Markers(fit: FitResult, heightCm: Double, selected: Component?, number: (Component) -> Int, onPick: (Component) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val w = constraints.maxWidth.toFloat()
@@ -145,7 +159,7 @@ private fun Badge(n: Int, s: Status, big: Boolean) {
 }
 
 @Composable
-private fun Detail(r: Recommendation, n: Int, risk: Risk?, bike: Bike, onBike: (Bike) -> Unit) {
+private fun Detail(r: Recommendation, n: Int, step: String, risk: Risk?, bike: Bike, onBike: (Bike) -> Unit) {
     var more by rememberSaveable(r.component) { mutableStateOf(false) }
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -156,7 +170,8 @@ private fun Detail(r: Recommendation, n: Int, risk: Risk?, bike: Bike, onBike: (
         Text(r.target, style = if (r.target.length <= 18) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineMedium, color = Ink.blue)
         val stock = r.component in bike.stock
         if (r.component != Component.FRAME) r.current?.let { Text(if (stock) "De serie: $it" else "Ahora: $it", style = MaterialTheme.typography.titleSmall) }
-        Text(r.action, style = MaterialTheme.typography.bodyLarge)
+        Text(step, style = MaterialTheme.typography.titleMedium)
+        if (r.status != Status.UNKNOWN && r.action != step) Text(r.action, style = MaterialTheme.typography.bodyMedium)
         if (stock) Muted("Es lo que monta el fabricante en esta talla. Míralo en la bici por si se ha cambiado.")
         risk?.let { Text(it.longTerm, Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(it.status.soft).padding(12.dp), style = MaterialTheme.typography.bodyMedium) }
         NowInput(r, bike, onBike)

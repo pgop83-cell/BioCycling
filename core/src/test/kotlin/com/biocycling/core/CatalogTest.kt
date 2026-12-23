@@ -96,4 +96,30 @@ class CatalogTest {
         assertEquals(70.0, bike.withSize(a, "x").saddleHeightCm!!, 0.0)
         assertEquals(null, bike.withSize(b, "x").saddleHeightCm)
     }
+
+    @Test fun `el plan da un numero exacto para la talla elegida`() {
+        val r = rider(177.0, 83.0, 32)
+        fun plan(size: String, edit: Bike.() -> Bike = { this }) =
+            Bike("b").withSize(model("Orbea Orca").sizes.first { it.name == size }, "").edit().let { b -> Plan.steps(FitEngine.compute(r, b, YEAR), b).associate { it.component to it.text } }
+        val own = plan("53")
+        assertEquals("Talla 53. Es la suya.", own[Component.FRAME])
+        assertTrue(own[Component.STEM]!!, own[Component.STEM]!!.startsWith("Deja la potencia de 100 mm. Debajo, "))
+        val big = plan("57")
+        assertTrue(big[Component.FRAME]!!, "grande" in big[Component.FRAME]!!)
+        assertTrue(big[Component.STEM]!!, big[Component.STEM]!!.startsWith("Primero la talla"))
+        val wrong = Bike("b").withSize(model("Orbea Orca").sizes.first { it.name == "57" }, "").copy(brand = "Orbea", model = "Orca")
+        assertEquals("53", Plan.bestSize(r, wrong, YEAR))
+        val low = plan("53") { withCurrent(Component.SADDLE_HEIGHT, 70.0) }
+        assertTrue(low[Component.SADDLE_HEIGHT]!!, low[Component.SADDLE_HEIGHT]!!.matches(Regex("Sube el sillín [\\d,]+ cm: de 70 a [\\d,]+ cm\\.")))
+    }
+
+    @Test fun `todos los modelos tienen tallas con algun dato para decidir`() {
+        for (m in Catalog.models) assertTrue(m.model, m.sizes.all { it.hasGeometry || it.hasHeights || it.inseamMin != null || it.crankMm != null })
+    }
+
+    @Test fun `reconoce modelos escritos a mano`() {
+        assertEquals("Orca", Catalog.match("orbea", "Orca M30 talla 53")?.model)
+        assertEquals("MX 24 Team Disc", Catalog.match("Orbea", "mx 24 team disc")?.model)
+        assertEquals(null, Catalog.match("Conor", "WRC"))
+    }
 }

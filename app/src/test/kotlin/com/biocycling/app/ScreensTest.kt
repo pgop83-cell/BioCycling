@@ -137,7 +137,7 @@ class ScreensTest {
         shot("05-bici-marcas") { BikePicker(kid, null, {}, { saved = it }, {}) }
         tap("Orbea"); snap("05-bici-modelos")
         tap("MX 24 Team Disc"); snap("05-bici-talla-unica")
-        rule.onNodeWithText("Ver cómo tiene que ir").performClick()
+        rule.onNodeWithText("Ver qué hay que hacer").performClick()
         assertEquals("MX 24 Team Disc", saved!!.model)
         assertEquals(152.0, saved!!.crankMm!!, 0.0)
         assertEquals(Discipline.MTB, saved!!.discipline)
@@ -148,7 +148,8 @@ class ScreensTest {
         shot("05-bici-x") { BikePicker(adult, null, {}, { saved = it }, {}) }
         rule.onNodeWithText("Busca marca o modelo").performTextInput("orca"); snap("05-bici-buscar")
         tap("Orbea Orca"); snap("05-bici-tallas")
-        rule.onNodeWithText("Ver cómo tiene que ir").performClick()
+        tap("53"); snap("05-bici-tallas")
+        rule.onNodeWithText("Ver qué hay que hacer").performClick()
         assertEquals("53", saved!!.frame!!.name)
     }
 
@@ -157,8 +158,21 @@ class ScreensTest {
         shot("05-bici-y") { BikePicker(kid, null, {}, { saved = it }, {}) }
         rule.onNodeWithText("Busca marca o modelo").performTextInput("Conor WRC Junior"); snap("05-bici-no-esta")
         tap("Escribir mi bici"); snap("05-bici-escribir")
+        rule.onNodeWithText("Talla").performTextInput("XS"); snap("05-bici-escribir-talla")
         tap("Seguir sin buscarla")
+        assertEquals("XS", saved!!.frame!!.name)
         assertEquals("Conor" to "WRC Junior", saved!!.brand to saved!!.model)
+    }
+
+    /** Una bici guardada con la versión 1.0.0 no tiene talla: al editarla salen las de su modelo. */
+    @Test fun biciAntiguaSinTalla() {
+        var saved: Bike? = null
+        val old = Bike("v", "orbea", "Orca M30", saddleHeightCm = 73.0)
+        shot("05-bici-antigua") { BikePicker(adult, old, {}, { saved = it }, {}) }
+        tap("55")
+        rule.onNodeWithText("Ver qué hay que hacer").performClick()
+        assertEquals("55", saved!!.frame!!.name)
+        assertEquals(73.0, saved!!.saddleHeightCm!!, 0.0)
     }
 
     @Test fun buscandoEnInternet() = shot("05-bici-web") {
@@ -177,6 +191,7 @@ class ScreensTest {
     @Test fun compararMedidaActual() {
         val state = androidx.compose.runtime.mutableStateOf(Bike("c", "Orbea", "Orca").withSize(Catalog.models.first { it.model == "Orca" }.sizes.first { it.name == "53" }, "x"))
         shot("06-comparar-1") { FitScreen(adult, state.value, {}, {}, {}, { state.value = it }, {}) }
+        tap("Altura del sillín")
         tap("¿Cómo la lleva ahora?"); snap("06-comparar-2")
         rule.onNodeWithText("Ahora mide").performTextInput("70")
         tap("Comparar"); snap("06-comparar-3")

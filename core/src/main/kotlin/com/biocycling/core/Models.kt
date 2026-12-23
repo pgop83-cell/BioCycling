@@ -68,7 +68,15 @@ data class Bike(
             frame = s, source = source, stock = parts, stackMm = s.stackMm, reachMm = s.reachMm, headAngle = s.headAngle,
             crankMm = s.crankMm, stemMm = s.stemMm, barWidthCm = s.barMm?.div(10),
             saddleHeightCm = null, setbackCm = null, noseToBarCm = null, dropCm = null,
-        )
+        ).let { new ->
+            // Si aún no tenía talla, lo que ya estaba medido es de esta misma bici.
+            if (frame != null) return@let new
+            new.copy(
+                crankMm = crankMm ?: new.crankMm, stemMm = stemMm ?: new.stemMm, barWidthCm = barWidthCm ?: new.barWidthCm,
+                saddleHeightCm = saddleHeightCm, setbackCm = setbackCm, noseToBarCm = noseToBarCm, dropCm = dropCm,
+                stock = new.stock - setOfNotNull(Component.CRANK.takeIf { crankMm != null }, Component.STEM.takeIf { stemMm != null }, Component.BAR_WIDTH.takeIf { barWidthCm != null }),
+            )
+        }
     }
 
     /** Apunta cómo está una pieza ahora, en la unidad que usa la app para ella. */
