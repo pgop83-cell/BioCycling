@@ -126,8 +126,17 @@ class PoseAnalyzer(
         }.median() >= MIN_VISIBILITY
 
         val problems = mutableListOf<String>()
-        if (usable.size < frames.size * 0.6) problems += "El cuerpo se pierde en parte de la grabación. Aléjate un poco y mejora la luz."
+        if (usable.size < frames.size * 0.75) problems += "El cuerpo se pierde en parte de la grabación. Aléjate un poco y mejora la luz."
         if (!isSideView(usable.map { it.value })) problems += "La cámara no está de lado. Ponla perpendicular a la bici, a la altura de la cadera."
+
+        val lengths = samples.map { legLength(it) }
+        if (!isStatic && (lengths.percentile(0.9) - lengths.percentile(0.1)) > 0.35 * leg) {
+            problems += "Los puntos saltan de sitio. Que no haya nadie más ni objetos delante de la bici."
+        }
+
+        if (isStatic && !pedalDown(usable.first().value, left, samples.first(), leg)) {
+            problems += "En la foto el pedal no está abajo del todo. Pon ese pie en el punto más bajo y repite."
+        }
 
         return if (isStatic) {
             staticReport(samples, facing, armsVisible, frames.size, left, problems)
@@ -218,6 +227,14 @@ class PoseAnalyzer(
         return finish(m, listOf(key(KeyMoment.BOTTOM, s, s.size / 2)), problems, s.size, total, 0, left, facing, isStatic = true)
     }
 
+    /** Con la biela abajo, el pie cercano queda más bajo que el otro y la rodilla casi estirada. */
+    private fun pedalDown(f: PoseFrame, left: Boolean, s: Sample, leg: Double): Boolean {
+        if (kneeFlexion(s) > 65) return false
+        val other = f.landmarks[Joint.ANKLE.index(!left)]
+        if (other.visibility < MIN_VISIBILITY) return true
+        return f.landmarks[Joint.ANKLE.index(left)].y - other.y > 0.15 * leg
+    }
+
     private fun upperBody(s: List<Sample>, facing: Int, arms: Boolean): List<Measurement> {
         if (!arms) return emptyList()
         val trunk = s.map { Geometry.trunkAngle(it.joints.getValue(Joint.HIP), it.joints.getValue(Joint.SHOULDER), facing) }.median()
@@ -233,7 +250,7 @@ class PoseAnalyzer(
         left: Boolean, facing: Int, isStatic: Boolean,
     ): PoseReport {
         val ordered = m.sortedBy { it.metric.ordinal }
-        return PoseReport(ordered, corrections(ordered, isStatic), keys, Quality(usable, total, cycles, problems), left, facing)
+        return PoseReport(ordered, advice(ordered, problems.isEmpty(), isStatic), keys, Quality(usable, total, cycles, problems), left, facing)
     }
 
     /**
@@ -270,10 +287,19 @@ class PoseAnalyzer(
             }
         }
         val keys = report.keyFrames.map { if (it.moment == edited.moment) edited else it }
-        return report.copy(measurements = updated, corrections = corrections(updated, isStatic), keyFrames = keys)
+        return report.copy(measurements = updated, corrections = advice(updated, report.quality.reliable, isStatic), keyFrames = keys)
     }
 
     // --- Correcciones
+
+    /** Con una grabación mala no se propone mover nada: un consejo equivocado puede hacer daño. */
+    private fun advice(m: List<Measurement>, reliable: Boolean, isStatic: Boolean): List<Correction> = when {
+        m.isEmpty() -> emptyList()
+        reliable -> corrections(m, isStatic)
+        else -> listOf(
+            Correction("Repite la grabación", "Los números de abajo no son de fiar. No muevas nada de la bici hasta tener una grabación buena.", null, Status.WATCH),
+        )
+    }
 
     private fun corrections(m: List<Measurement>, isStatic: Boolean): List<Correction> {
         val by = m.associateBy { it.metric }

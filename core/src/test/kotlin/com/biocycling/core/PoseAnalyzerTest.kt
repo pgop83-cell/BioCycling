@@ -112,7 +112,10 @@ class PoseAnalyzerTest {
     }
 
     @Test fun `rechaza grabaciones que no son de lado o sin pedaleo`() {
-        assertFalse(analyzer.analyze(FakeCyclist(310.0, sideways = 160.0).video()).quality.reliable)
+        // Sillín claramente alto, pero mal grabado: no debe proponer moverlo.
+        val oblique = analyzer.analyze(FakeCyclist(340.0, sideways = 160.0).video())
+        assertFalse(oblique.quality.reliable)
+        assertEquals(listOf("Repite la grabación"), oblique.corrections.map { it.title })
         val c = FakeCyclist(310.0)
         val still = analyzer.analyze((0 until 200).map { c.frame(PI / 2, it * 40L) })
         assertFalse(still.quality.reliable)
@@ -125,6 +128,11 @@ class PoseAnalyzerTest {
         val r = analyzer.analyze(listOf(c.frame(PI / 2, 0)), isStatic = true)
         assertEquals(targets.kneeBdcStatic, r[Metric.KNEE_BDC]!!.range)
         assertEquals(c.trueKneeBdc(), r[Metric.KNEE_BDC]!!.value, 0.1)
+        assertTrue(r.quality.reliable)
+        // Con el pedal delante la rodilla va doblada aunque el sillín esté bien.
+        val forward = analyzer.analyze(listOf(c.frame(0.0, 0)), isStatic = true)
+        assertFalse(forward.quality.reliable)
+        assertEquals(null, forward.corrections.single().component)
     }
 
     @Test fun `mover un punto a mano recalcula el informe`() {

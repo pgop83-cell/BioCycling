@@ -96,7 +96,7 @@ fun ReportScreen(
                 Text(
                     when (worst) {
                         Status.OK -> "¡Vas muy bien!"
-                        Status.WATCH -> "Casi perfecto"
+                        Status.WATCH -> if (report.quality.reliable) "Casi perfecto" else "Hay que repetirla"
                         else -> "Hay algo que ajustar"
                     },
                     style = MaterialTheme.typography.headlineMedium,
@@ -106,7 +106,7 @@ fun ReportScreen(
         }
         if (!report.quality.reliable) {
             Panel(color = Ink.watchSoft) {
-                Text("Toma estos números con cuidado", style = MaterialTheme.typography.titleMedium)
+                Text("Qué ha fallado", style = MaterialTheme.typography.titleMedium)
                 report.quality.problems.forEach { Bullet(it) }
             }
         }
@@ -121,6 +121,7 @@ fun ReportScreen(
         }
         Heading("Tus ángulos")
         Panel { report.measurements.forEach { Gauge(it) } }
+        if (isStatic) Muted("Una foto falla más que un vídeo, sobre todo con ropa suelta. Revisa los puntos a mano antes de cambiar nada.")
         Muted("La cámara puede fallar unos 5° en cada ángulo. Por eso los cambios van de 5 en 5 mm y se vuelve a grabar. Con dolor, consulta primero a un médico o fisio.")
     }
 }

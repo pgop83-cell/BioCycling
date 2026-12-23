@@ -27,7 +27,7 @@ android {
         versionCode = vMajor * 10000 + vMinor * 100 + vPatch
         versionName = appVersion
         buildConfigField("String", "UPDATE_REPO", "\"pgop83-cell/BioCycling\"")
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     signingConfigs {
@@ -44,7 +44,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            ndk { abiFilters += "x86_64" }
         }
         release {
             signingConfig = signingConfigs.findByName("release")
